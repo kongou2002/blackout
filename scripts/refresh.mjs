@@ -1,10 +1,13 @@
 // Rebuilds the frozen Blackout dataset.
 //   npm run refresh                      -> select fresh cohorts and collect everything
 //   npm run refresh -- public/data/X.json -> keep the cohorts (same mints) of an earlier snapshot, re-collect the rest
+//   npm run refresh -- --deepen public/data/X.json -> keep everything, read deeper top-pool pages for mints whose
+//                                                    first page was full, verify and collect only the new pools
 // Server-side only: the CoinGecko Pro key is read from .env and never written to the dataset or shipped to the site.
 import { mkdir, writeFile, readFile, rename } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { PublicKey } from '@solana/web3.js';
+import { KNOWN_PROGRAMS } from '../model.js';
 
 const key = process.env.COINGECKO_PRO_API_KEY;
 if (!key) throw new Error('Set COINGECKO_PRO_API_KEY in .env');
@@ -13,8 +16,8 @@ const api = 'https://pro-api.coingecko.com/api/v3';
 const root = new URL('../public/data/', import.meta.url);
 const hour = 3600;
 // 24 completed UTC hours; the newest hour must have closed at least 10 minutes before capture.
-const end = Math.floor((Date.now() / 1000 - 600) / hour) * hour;
-const start = end - 24 * hour;
+let end = Math.floor((Date.now() / 1000 - 600) / hour) * hour;
+let start = end - 24 * hour;
 const MAINNET = '5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d';
 const PUMP_FUN = '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P';
 const TOKEN_PROGRAMS = {
@@ -99,8 +102,18 @@ const addToken = (mint, name, symbol) => {
   if (!tokens.has(mint)) tokens.set(mint, { mint, name: name || mint, symbol: symbol || mint.slice(0, 6) });
 };
 let cohorts = [];
-if (process.argv[2]) {
-  const prior = JSON.parse(await readFile(process.argv[2], 'utf8'));
+const deepen = process.argv[2] === '--deepen';
+let prior = null;
+if (deepen) {
+  // Keep cohorts, window, pools and candles of an earlier snapshot; only read deeper top-pool pages for
+  // mints whose first page was full, then verify and collect the new pools in the same window.
+  prior = JSON.parse(await readFile(process.argv[3], 'utf8'));
+  if (prior.schema !== 2) throw new Error('Expected a schema 2 snapshot');
+  ({ start, end, cohorts } = prior);
+  for (const token of Object.values(prior.tokens)) tokens.set(token.mint, token);
+  console.log('Deepening', process.argv[3]);
+} else if (process.argv[2]) {
+  prior = JSON.parse(await readFile(process.argv[2], 'utf8'));
   if (prior.schema !== 2) throw new Error('Expected a schema 2 snapshot');
   for (const cohort of prior.cohorts) {
     for (const mint of cohort.mints) {
@@ -190,50 +203,71 @@ if (process.argv[2]) {
 for (const cohort of cohorts) console.log('Cohort', cohort.id, cohort.mints.length, 'mints');
 if (!tokens.size) throw new Error('Cohorts are empty');
 
-// ---------- 2. Top pools per mint (page 1, up to 20) ----------
-const pools = new Map();
-const labels = new Map();
-await mapLimited([...tokens.values()], async token => {
-  token.pools = [];
-  token.excluded = [];
-  try {
-    const { data, included } = await cg('/onchain/networks/solana/tokens/' + token.mint + '/pools?include=dex&page=1');
-    for (const dex of included ?? []) if (dex.type === 'dex') labels.set(dex.id, dex.attributes.name);
-    token.truncated = data.length >= 20;
-    for (const pool of data) {
-      const addr = pool.attributes.address;
-      const sides = ['base_token', 'quote_token'].map(side => address(ref(pool, side)));
-      if (!mintPattern.test(addr) || !sides.includes(token.mint)) {
-        token.excluded.push({ address: addr, reason: 'Pool does not list this mint as base or quote' });
-        continue;
-      }
-      if (!token.pools.includes(addr)) token.pools.push(addr);
-      if (!pools.has(addr)) pools.set(addr, {
-        address: addr, name: pool.attributes.name, dex: ref(pool, 'dex'), sides,
-        reserveUsd: Number(pool.attributes.reserve_in_usd) || 0, createdAt: pool.attributes.pool_created_at,
-      });
+// ---------- 2. Top-pool discovery ----------
+const pools = new Map(deepen ? Object.entries(prior.pools) : []);
+const labels = new Map(deepen ? Object.values(prior.pools).map(p => [p.dex, p.dexName]) : []);
+const programs = new Map(deepen ? prior.programs.map(p => [p.id, { id: p.id, slot: p.slot, labels: { ...p.labels } }]) : []);
+const DEEP_PAGES = 3;
+async function listPools(token, page) {
+  const { data, included } = await cg('/onchain/networks/solana/tokens/' + token.mint + '/pools?include=dex&page=' + page);
+  for (const dex of included ?? []) if (dex.type === 'dex') labels.set(dex.id, dex.attributes.name);
+  const added = [];
+  for (const pool of data) {
+    const addr = pool.attributes.address;
+    const sides = ['base_token', 'quote_token'].map(side => address(ref(pool, side)));
+    if (!mintPattern.test(addr) || !sides.includes(token.mint)) {
+      token.excluded.push({ address: addr, reason: 'Pool does not list this mint as base or quote' });
+      continue;
     }
-  } catch (error) {
-    token.error = 'Top-pool discovery failed';
-    console.warn(token.mint, error.message);
+    if (!token.pools.includes(addr)) token.pools.push(addr);
+    if (!pools.has(addr)) {
+      const pool_ = {
+        address: addr, name: pool.attributes.name, dex: ref(pool, 'dex'), sides, page,
+        reserveUsd: Number(pool.attributes.reserve_in_usd) || 0, createdAt: pool.attributes.pool_created_at,
+        rolling24h: Number(pool.attributes.volume_usd?.h24) || 0,
+      };
+      pools.set(addr, pool_);
+      added.push(pool_);
+    }
   }
-}, 'top pools');
-console.log('Discovered', pools.size, 'unique pools; verifying on Solana mainnet');
+  token.pagesRead = page;
+  token.truncated = data.length >= 20;
+  return added;
+}
+const fresh = [];
+if (!deepen) {
+  await mapLimited([...tokens.values()], async token => {
+    token.pools = [];
+    token.excluded = [];
+    try { fresh.push(...await listPools(token, 1)); }
+    catch (error) { token.error = 'Top-pool discovery failed'; console.warn(token.mint, error.message); }
+  }, 'top pools');
+}
+// Deeper pages (2..3) only for mints whose previous page was full.
+const deep = [...tokens.values()].filter(token => token.truncated && (token.pagesRead ?? 1) < DEEP_PAGES);
+console.log('Reading deeper top-pool pages for', deep.length, 'mints with a full first page');
+await mapLimited(deep, async token => {
+  try {
+    for (let page = (token.pagesRead ?? 1) + 1; page <= DEEP_PAGES && token.truncated; page++) fresh.push(...await listPools(token, page));
+  } catch (error) { token.error = 'Deeper top-pool discovery failed'; console.warn(token.mint, error.message); }
+}, 'deep pages');
+console.log('Discovered', fresh.length, 'new pools (' + pools.size + ' total); verifying on Solana mainnet');
 if (!pools.size) throw new Error('No pools discovered');
 
 // ---------- 3. On-chain verification ----------
 const genesis = await rpc('getGenesisHash');
 if (genesis !== MAINNET) throw new Error('SOLANA_RPC_URL must point to Solana mainnet-beta');
-const poolAccounts = await accounts([...pools.keys()], true);
+const poolAccounts = await accounts(fresh.map(pool => pool.address), true);
 const owners = [...new Set([...poolAccounts.values()].map(a => a?.owner).filter(Boolean))];
 const programAccounts = await accounts(owners, false);
-const mintAccounts = await accounts([...tokens.keys()], false);
-for (const token of tokens.values()) {
-  const owner = mintAccounts.get(token.mint)?.owner;
-  token.tokenProgram = TOKEN_PROGRAMS[owner] ?? (owner ? 'Other owner' : 'Missing');
+if (!deepen) {
+  const mintAccounts = await accounts([...tokens.keys()], false);
+  for (const token of tokens.values()) {
+    const owner = mintAccounts.get(token.mint)?.owner;
+    token.tokenProgram = TOKEN_PROGRAMS[owner] ?? (owner ? 'Other owner' : 'Missing');
+  }
 }
-const programs = new Map();
-for (const pool of pools.values()) {
+for (const pool of fresh) {
   const account = poolAccounts.get(pool.address);
   pool.slot = account?.slot ?? null;
   pool.owner = account?.owner ?? null;
@@ -260,10 +294,15 @@ for (const pool of pools.values()) {
   programs.set(pool.owner, program);
   pool.dexName = label;
 }
-console.log('Verified', programs.size, 'executable owner programs; collecting completed hourly candles');
+console.log('Verified owners;', programs.size, 'executable owner programs in total; collecting completed hourly candles');
 
 // ---------- 4. Completed hourly OHLCV ----------
-await mapLimited([...pools.values()].filter(pool => !pool.error), async pool => {
+// Page-1 pools are always fetched. Deeper-page pools are fetched only if CoinGecko reports any rolling 24h volume;
+// the rest are recorded as inactive without a candle request.
+for (const pool of fresh) {
+  if (!pool.error && pool.page > 1 && !(pool.rolling24h > 0)) { pool.candles = []; pool.skipped = 'No rolling 24h volume reported on a deeper page'; }
+}
+await mapLimited(fresh.filter(pool => !pool.error && !pool.skipped), async pool => {
   try {
     const path = '/onchain/networks/solana/pools/' + pool.address + '/ohlcv/hour?aggregate=1&limit=25&currency=usd&include_empty_intervals=true&before_timestamp=' + end;
     const json = await cg(path);
@@ -281,14 +320,17 @@ await mapLimited([...pools.values()].filter(pool => !pool.error), async pool => 
 }, 'ohlcv');
 
 // ---------- 5. Write snapshot ----------
+if (deepen) { calls.coingecko += prior.calls.coingecko; calls.rpc += prior.calls.rpc; }
 const snapshot = {
-  schema: 2, capturedAt: new Date().toISOString(), start, end, genesis, calls,
+  schema: 2, capturedAt: deepen ? prior.capturedAt : new Date().toISOString(), start, end, genesis, calls,
+  ...(deepen ? { deepenedAt: new Date().toISOString(), deepenedFrom: prior.id } : {}),
+  discovery: 'CoinGecko top pools page 1 for every mint; pages 2–' + DEEP_PAGES + ' when the previous page was full (20 pools).',
   cohorts,
   tokens: Object.fromEntries(tokens),
   pools: Object.fromEntries(pools),
   programs: [...programs.values()].map(program => ({
     ...program,
-    name: Object.keys(program.labels).sort((a, b) => program.labels[b] - program.labels[a] || a.localeCompare(b))[0],
+    name: KNOWN_PROGRAMS[program.id] ?? Object.keys(program.labels).sort((a, b) => program.labels[b] - program.labels[a] || a.localeCompare(b))[0],
   })),
 };
 const json = JSON.stringify(snapshot);
@@ -298,5 +340,6 @@ await writeFile(new URL(id + '.json', root), JSON.stringify({ id, ...snapshot })
 await writeFile(new URL('.latest.tmp', root), JSON.stringify({ id }) + '\n');
 await rename(new URL('.latest.tmp', root), new URL('latest.json', root));
 const bad = [...pools.values()].filter(pool => pool.error).length;
+const stillTruncated = [...tokens.values()].filter(token => token.truncated).length;
 console.log(id, '·', tokens.size, 'mints ·', pools.size, 'pools ·', programs.size, 'programs ·', bad, 'excluded pools ·',
-  calls.coingecko, 'CoinGecko calls ·', calls.rpc, 'RPC calls');
+  stillTruncated, 'mints still truncated ·', calls.coingecko, 'CoinGecko calls ·', calls.rpc, 'RPC calls');

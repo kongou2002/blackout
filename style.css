@@ -41,15 +41,15 @@ code { font: .9em var(--mono); }
 .kicker { font: 700 11px var(--mono); letter-spacing: .14em; margin: 0 0 16px; color: var(--lit); }
 .kicker.dark { color: var(--red); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; }
-h1 { font-size: clamp(44px, 6.2vw, 88px); line-height: .98; letter-spacing: -.025em; }
+h1 { font-size: clamp(42px, 5.4vw, 76px); line-height: .98; letter-spacing: -.025em; }
 h1 em { font-weight: 400; color: #b9b5aa; }
 h2 { font-size: clamp(32px, 3.6vw, 50px); line-height: 1.02; letter-spacing: -.02em; }
-.hero { background: var(--night); color: #f5f2ea; padding-block: 64px 40px; }
-.lede { max-width: 720px; font: 21px/1.5 var(--serif); color: #d7d3c8; margin: 26px 0 18px; }
+.hero { background: var(--night); color: #f5f2ea; padding-block: 44px 28px; }
+.lede { max-width: 860px; font: 20px/1.5 var(--serif); color: #d7d3c8; margin: 20px 0 14px; }
 .byline { font: 12px var(--mono); color: var(--night-muted); margin: 0; }
 
-.board { background: var(--night); color: #f1eee6; padding-bottom: 64px; }
-.board-grid { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 28px; align-items: start; border-top: 1px solid var(--night-line); padding-top: 32px; }
+.board { background: var(--night); color: #f1eee6; padding-bottom: 64px; scroll-margin-top: 56px; }
+.board-grid { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 28px; align-items: start; border-top: 1px solid var(--night-line); padding-top: 26px; }
 .controls fieldset { border: 0; padding: 0; margin: 0 0 24px; }
 .controls legend { font: 700 11px var(--mono); letter-spacing: .1em; color: var(--night-muted); margin-bottom: 10px; text-transform: uppercase; }
 .hint { font-size: 12.5px; color: var(--night-muted); line-height: 1.45; margin: 9px 0 0; }
@@ -196,4 +196,12 @@ dialog button, dialog .button { display: inline-block; color: #fff; background: 
   .bar-row { grid-template-columns: 1fr; gap: 6px; }
   .method-grid { grid-template-columns: 1fr; }
   .section-head { display: block; }
+}
+.mini-head { font: 600 15px var(--serif); margin: 22px 0 6px; }
+table.mini th, table.mini td:nth-child(3), table.mini td:nth-child(4) { white-space: nowrap; }
+.chart { min-width: 0; overflow-x: auto; }
+@media (max-width: 640px) {
+  table.mini th, table.mini td:nth-child(3), table.mini td:nth-child(4) { white-space: normal; }
+  .share-bar { display: none; }
+  .chart { padding: 14px; }
 }

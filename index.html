@@ -7,6 +7,7 @@
 <meta property="og:title" content="Blackout: switch off a Solana DEX, watch the long tail go dark">
 <meta property="og:description" content="Which Solana tokens lose every observed active market when one DEX program goes dark? Frozen cohorts, on-chain-verified owners, data by CoinGecko API.">
 <meta name="theme-color" content="#0f1014">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%230f1014%22/%3E%3Crect x=%222%22 y=%222%22 width=%225%22 height=%225%22 fill=%22%23f4b942%22/%3E%3Crect x=%229%22 y=%222%22 width=%225%22 height=%225%22 fill=%22%23f4b942%22/%3E%3Crect x=%222%22 y=%229%22 width=%225%22 height=%225%22 fill=%22%23f4b942%22/%3E%3Crect x=%229.5%22 y=%229.5%22 width=%224%22 height=%224%22 fill=%22none%22 stroke=%22%23ff6b4a%22/%3E%3C/svg%3E">
 <title>Blackout: switch off a Solana DEX, watch the long tail go dark</title>
 </head>
 <body>
@@ -101,9 +102,9 @@
     <h2 id="method-title">How we counted</h2>
     <div class="method-grid">
       <div><h3>Cohorts</h3><div id="selection"></div></div>
-      <div><h3>Activity rule</h3><p>For each mint we take page one of CoinGecko’s top pools (up to 20). A pool is an <em>observed active venue</em> when the sum of its hourly USD volume over the 24 completed UTC hours shown above reaches the selected floor ($100, $1,000 or $10,000). Candles come from CoinGecko’s pool OHLCV endpoint with empty intervals included.</p></div>
+      <div><h3>Activity rule</h3><p>For each mint we read CoinGecko’s top pools: page one (up to 20 pools), plus pages two and three when the previous page was full. Deeper-page pools with no reported rolling 24h volume are recorded as inactive without a candle request. A pool is an <em>observed active venue</em> when the sum of its hourly USD volume over the 24 completed UTC hours shown above reaches the selected floor ($100, $1,000 or $10,000). Candles come from CoinGecko’s pool OHLCV endpoint with empty intervals included.</p></div>
       <div><h3>On-chain verification</h3><p>Every pool address is read from Solana mainnet (finalized <code>getMultipleAccounts</code>, genesis hash checked). Its owner must be an executable program, and the mint must be linked on chain: either its 32 bytes appear in the pool account data, or, for Pump.fun bonding curves, the pool is the mint’s <code>bonding-curve</code> PDA. Pools that fail are excluded and listed.</p></div>
-      <div><h3>What this is not</h3><p>A bounded-sample counterfactual, not a forecast of an outage and not a statement that a token cannot be bought or sold. Pools outside CoinGecko’s top 20, unindexed venues, aggregators, order books and upstream dependencies are outside the sample. Mints marked † have incomplete discovery or excluded pools.</p></div>
+      <div><h3>What this is not</h3><p>A bounded-sample counterfactual, not a forecast of an outage and not a statement that a token cannot be bought or sold. Pools beyond the pages we read, unindexed venues, aggregators, order books and upstream dependencies are outside the sample. Mints marked † have incomplete discovery or excluded pools.</p></div>
     </div>
     <p id="provenance" class="provenance"></p>
     <a id="raw" hidden download>Download the frozen dataset (JSON)</a>

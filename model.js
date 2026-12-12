@@ -2,6 +2,22 @@
 export const floors = [100, 1000, 10000];
 export const defaultFloor = 1000;
 
+// Public, well-known Solana program ids. Used only to name a verified owner program; programs not listed here
+// are named after the most common CoinGecko DEX label among their pools.
+export const KNOWN_PROGRAMS = {
+  '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P': 'Pump.fun bonding curve',
+  'pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA': 'PumpSwap AMM',
+  'LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj': 'Raydium LaunchLab',
+  '675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8': 'Raydium AMM v4',
+  'CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C': 'Raydium CPMM',
+  'CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK': 'Raydium CLMM',
+  'whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc': 'Orca Whirlpools',
+  'LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo': 'Meteora DLMM',
+  'Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB': 'Meteora DAMM v1',
+  'cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG': 'Meteora DAMM v2',
+  'dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN': 'Meteora DBC',
+};
+
 // Sum of hourly USD volume over the completed 24-hour window.
 export function volume(pool) {
   return (pool.candles ?? []).reduce((sum, row) => sum + row[1], 0);
@@ -27,7 +43,7 @@ export function cohortOf(snapshot, cohortId) {
 export function analyze(snapshot, cohortId, floor, off = []) {
   const cohort = cohortOf(snapshot, cohortId);
   const offSet = new Set(off);
-  const programs = new Map(snapshot.programs.map(program => [program.id, { ...program, mints: 0, sole: 0 }]));
+  const programs = new Map(snapshot.programs.map(program => [program.id, { ...program, name: programName(snapshot, program.id), mints: 0, sole: 0 }]));
   const rows = cohort.mints.map(mint => {
     const token = snapshot.tokens[mint];
     const groups = new Map();
@@ -71,5 +87,5 @@ export function leadProgram(snapshot, cohortId, floor) {
 }
 
 export function programName(snapshot, id) {
-  return snapshot.programs.find(program => program.id === id)?.name ?? id;
+  return KNOWN_PROGRAMS[id] ?? snapshot.programs.find(program => program.id === id)?.name ?? id;
 }

@@ -116,12 +116,13 @@ function renderFindings() {
     return { c, baseline, lead, single, pair: bestPair(c.id, baseline.programs) };
   });
   const totalMints = Object.keys(data.tokens).length;
-  const labelSet = new Set(data.programs.flatMap(p => Object.keys(p.labels)));
   const multi = data.programs.filter(p => Object.keys(p.labels).length > 1);
   const sentences = [];
-  sentences.push('<p class="first">At a floor of <strong>' + dollars(floor) + '</strong> per pool across the 24 completed hours ending ' + utc(data.end) +
-    ' UTC, ' + per.map(x => '<strong>' + pct(x.baseline.depth[0], x.baseline.baseline) + '</strong> of ' + escape(x.c.title.toLowerCase()) +
-    ' with an active market traded on a single program').join(', ').replace(/, ([^,]*)$/, ' and $1') + '.</p>');
+  const order = [...per].sort((a, b) => b.baseline.depth[0] / (b.baseline.baseline || 1) - a.baseline.depth[0] / (a.baseline.baseline || 1));
+  sentences.push('<p class="first">Count only the pools that did at least <strong>' + dollars(floor) + '</strong> of volume in the 24 completed hours ending ' +
+    utc(data.end) + ' UTC, then ask how many separate programs each token can still trade on. Among tokens with an active market, ' +
+    order.map(x => '<strong>' + pct(x.baseline.depth[0], x.baseline.baseline) + '</strong> of ' + escape(x.c.title.toLowerCase())).join(', ').replace(/, ([^,]*)$/, ' and $1') +
+    ' traded on a single program.</p>');
   sentences.push('<p>' + per.map(x => x.lead
     ? 'Switch off <strong>' + escape(programName(data, x.lead)) + '</strong> alone and ' + x.single.lost + ' of ' + x.baseline.baseline + ' ' +
       escape(x.c.title.toLowerCase()) + ' (' + pct(x.single.lost, x.baseline.baseline) + ') lose every observed active venue.'
@@ -129,9 +130,12 @@ function renderFindings() {
   const pairLine = per.filter(x => x.pair && x.pair.lost > x.single.lost)
     .map(x => 'for ' + escape(x.c.title.toLowerCase()) + ', switching off ' + escape(names(x.pair.ids)) + ' together darkens ' + x.pair.lost + ' of ' + x.baseline.baseline);
   if (pairLine.length) sentences.push('<p>Two programs are enough to go further: ' + pairLine.join('; ') + '.</p>');
-  sentences.push('<p>In CoinGecko’s pool data the sample carries <strong>' + labelSet.size + ' DEX labels</strong>; on chain they resolve to <strong>' +
-    data.programs.length + ' owner programs</strong>' + (multi.length ? ', and ' + multi.length + ' program' + (multi.length > 1 ? 's sit' : ' sits') + ' behind more than one label' : '') +
-    '. The switch works on programs, because that is the dependency that actually fails together.</p>');
+  const byLabel = new Map();
+  for (const p of data.programs) for (const l of Object.keys(p.labels)) byLabel.set(l, [...(byLabel.get(l) ?? []), p.id]);
+  const splitLabels = [...byLabel].filter(([, ids]) => ids.length > 1)
+    .map(([l, ids]) => 'CoinGecko’s “' + escape(l) + '” label covers ' + ids.length + ' programs (' + escape(names(ids)) + ')');
+  const shared = multi.map(p => Object.keys(p.labels).length + ' brands (' + Object.keys(p.labels).map(escape).join(', ') + ') all run on <strong>' + escape(programName(data, p.id)) + '</strong>');
+  sentences.push('<p>Brands are not programs. ' + [...shared, ...splitLabels].join('; ') + '. The switch works on owner programs, because a program is what fails, upgrades or gets paused as one unit.</p>');
   sentences.push('<p class="caveat">This is a bounded sample of ' + num(totalMints) + ' mints, not the market. “Lose every observed active venue” means no pool in our sample of CoinGecko top pools cleared the floor outside the switched-off programs. It is not a claim that a token cannot be traded.</p>');
   $('prose').innerHTML = sentences.join('');
 
@@ -149,15 +153,21 @@ function renderFindings() {
     per.map(x => '<tr><td>' + escape(x.c.title) + '</td><td>' + (x.lead ? '<button type="button" class="linkish" data-try="' + x.c.id + ':' + x.lead + '">' +
       escape(programName(data, x.lead)) + '</button>' : '–') + '</td><td>' + x.single.lost + ' / ' + x.baseline.baseline + '</td><td><span class="share-bar"><i style="width:' +
       (x.baseline.baseline ? 100 * x.single.lost / x.baseline.baseline : 0) + '%"></i></span>' + pct(x.single.lost, x.baseline.baseline) + '</td></tr>').join('') +
-    '</tbody></table><p class="source">Click a program to load that scenario. Floor ' + dollars(floor) + '.</p>';
+    '</tbody></table><h4 class="mini-head">Two programs at once</h4><table class="mini"><thead><tr><th>Cohort</th><th>Switch off</th><th>Go dark</th><th>Share</th></tr></thead><tbody>' +
+    per.filter(x => x.pair).map(x => '<tr><td>' + escape(x.c.title) + '</td><td><button type="button" class="linkish" data-try="' + x.c.id + ':' + x.pair.ids.join(',') + '">' +
+      escape(names(x.pair.ids)) + '</button></td><td>' + x.pair.lost + ' / ' + x.baseline.baseline + '</td><td><span class="share-bar"><i style="width:' +
+      100 * x.pair.lost / x.baseline.baseline + '%"></i></span>' + pct(x.pair.lost, x.baseline.baseline) + '</td></tr>').join('') +
+    '</tbody></table><p class="source">Pairs searched among the eight programs with the most mints in each cohort. Click a program to load that scenario. Floor ' + dollars(floor) + '.</p>';
 
   const labelPrograms = new Map();
   for (const p of data.programs) for (const l of Object.keys(p.labels)) labelPrograms.set(l, (labelPrograms.get(l) ?? 0) + 1);
-  $('brands').innerHTML = '<table class="mini"><thead><tr><th>Owner program (on chain)</th><th>CoinGecko labels · pools</th></tr></thead><tbody>' +
-    [...data.programs].sort((a, b) => Object.keys(b.labels).length - Object.keys(a.labels).length || sum(b.labels) - sum(a.labels)).map(p =>
-      '<tr><td><a href="' + explorer(p.id) + '" target="_blank" rel="noopener">' + escape(p.name) + '</a><small>' + short(p.id) + '</small></td><td>' +
+  $('brands').innerHTML = '<table class="mini"><thead><tr><th>Owner program (on chain)</th><th>CoinGecko labels · sampled pools</th></tr></thead><tbody>' +
+    [...data.programs].sort((a, b) => Object.keys(b.labels).length - Object.keys(a.labels).length ||
+      Number(Object.keys(b.labels).some(l => labelPrograms.get(l) > 1)) - Number(Object.keys(a.labels).some(l => labelPrograms.get(l) > 1)) ||
+      sum(b.labels) - sum(a.labels)).slice(0, 10).map(p =>
+      '<tr><td><a href="' + explorer(p.id) + '" target="_blank" rel="noopener">' + escape(programName(data, p.id)) + '</a><small>' + short(p.id) + '</small></td><td>' +
       Object.entries(p.labels).sort((a, b) => b[1] - a[1]).map(([l, n]) => '<span class="chip' + (labelPrograms.get(l) > 1 ? ' split' : '') + '">' + escape(l) + ' · ' + n + '</span>').join(' ') +
-      '</td></tr>').join('') + '</tbody></table><p class="source">Program names are the most common CoinGecko label among its pools. Outlined chips: a label spread across more than one program.</p>';
+      '</td></tr>').join('') + '</tbody></table><p class="source">Top 10 of ' + data.programs.length + ' programs; counts are sampled pools. Well-known program ids are named from their public deployments; others take the most common CoinGecko label among their pools. Outlined chips: a label spread across more than one program.</p>';
 }
 const sum = labels => Object.values(labels).reduce((a, b) => a + b, 0);
 
@@ -229,23 +239,25 @@ function drawCard() {
   g.fillStyle = '#0f1014'; g.fillRect(0, 0, W, H);
   const text = (s, x, y, font, color, max = 1060) => { g.font = font; g.fillStyle = color; g.fillText(s, x, y, max); };
   text('BLACKOUT', 64, 78, '800 26px ui-monospace, Menlo, monospace', '#f4b942');
-  text('SOLANA DEX COUNTERFACTUAL · ' + result.cohort.title.toUpperCase() + ' · ' + dollars(floor) + ' FLOOR', 230, 78, '600 18px ui-monospace, Menlo, monospace', '#9a9aa6', 900);
-  text(scenario() + '…', 64, 165, '600 48px Georgia, serif', '#f5f2ea');
-  text(String(result.lost), 64, 330, '700 150px Georgia, serif', '#ff6b4a');
+  text('SOLANA DEX COUNTERFACTUAL · ' + result.cohort.title.toUpperCase() + ' · ' + dollars(floor) + ' FLOOR PER POOL', 230, 78, '600 18px ui-monospace, Menlo, monospace', '#9a9aa6', 900);
+  let size = 52;
+  g.font = '600 ' + size + 'px Georgia, serif';
+  while (g.measureText(scenario() + '…').width > W - 128 && size > 30) g.font = '600 ' + (size -= 2) + 'px Georgia, serif';
+  text(scenario() + '…', 64, 160, g.font, '#f5f2ea', W - 128);
+  text(String(result.lost), 64, 340, '700 150px Georgia, serif', '#ff6b4a');
   g.font = '700 150px Georgia, serif';
   const w = g.measureText(String(result.lost)).width;
-  text('/ ' + result.baseline, 64 + w + 16, 330, '400 70px Georgia, serif', '#9a9aa6');
-  text('mints with an active market lose every', 64, 390, '28px Georgia, serif', '#f5f2ea', 540);
-  text('observed active venue (' + pct(result.lost, result.baseline) + ')', 64, 428, '28px Georgia, serif', '#f5f2ea', 540);
-  // tile field
+  text('/ ' + result.baseline, 64 + w + 16, 340, '400 70px Georgia, serif', '#9a9aa6');
+  text(result.cohort.title.toLowerCase() + ' with an active market', 64, 395, '28px Georgia, serif', '#f5f2ea', 580);
+  text('lose every observed active venue (' + pct(result.lost, result.baseline) + ')', 64, 433, '28px Georgia, serif', '#f5f2ea', 580);
   const order = { lost: 0, live: 1, none: 2 };
   const rows = [...result.rows].sort((a, b) => order[a.status] - order[b.status]);
-  const cols = 10, size = 34, gap = 8, x0 = 660, y0 = 120;
-  rows.slice(0, 100).forEach((row, i) => {
-    const x = x0 + (i % cols) * (size + gap), y = y0 + Math.floor(i / cols) * (size + gap);
-    if (row.status === 'live') { g.fillStyle = '#f4b942'; g.fillRect(x, y, size, size); }
-    else if (row.status === 'lost') { g.fillStyle = '#23232a'; g.fillRect(x, y, size, size); g.strokeStyle = '#ff6b4a'; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, size - 2, size - 2); }
-    else { g.strokeStyle = '#3a3a44'; g.lineWidth = 1.5; g.strokeRect(x + 1, y + 1, size - 2, size - 2); }
+  const cols = rows.length > 60 ? 12 : 10, cell = rows.length > 60 ? 28 : 34, gap = 6, x0 = W - 64 - cols * (cell + gap) + gap, y0 = 205;
+  rows.slice(0, 120).forEach((row, i) => {
+    const x = x0 + (i % cols) * (cell + gap), y = y0 + Math.floor(i / cols) * (cell + gap);
+    if (row.status === 'live') { g.fillStyle = '#f4b942'; g.fillRect(x, y, cell, cell); }
+    else if (row.status === 'lost') { g.fillStyle = '#23232a'; g.fillRect(x, y, cell, cell); g.strokeStyle = '#ff6b4a'; g.lineWidth = 2; g.strokeRect(x + 1, y + 1, cell - 2, cell - 2); }
+    else { g.strokeStyle = '#3a3a44'; g.lineWidth = 1.5; g.strokeRect(x + 1, y + 1, cell - 2, cell - 2); }
   });
   text(result.live + ' stay lit · ' + result.none + ' no baseline · 24 completed hours to ' + utc(data.end) + ' UTC', 64, 500, '20px ui-monospace, Menlo, monospace', '#c9c6bd', 560);
   g.fillStyle = '#2a2a33'; g.fillRect(64, 540, W - 128, 1);
@@ -305,7 +317,7 @@ $('findings').addEventListener('click', event => {
   const button = event.target.closest('[data-try]');
   if (!button) return;
   const [c, p] = button.dataset.try.split(':');
-  cohortId = c; off = [p];
+  cohortId = c; off = p.split(',');
   render();
   $('switch').scrollIntoView({ behavior: 'smooth' });
 });

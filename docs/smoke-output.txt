@@ -1,0 +1,44 @@
+
+> blackout@1.0.0 test
+> node scripts/smoke.mjs --live
+
+Snapshot 2026-12-12-19h-071cc0aa · window 2026-12-11T19:00:00.000Z → 2026-12-12T19:00:00.000Z
+PASS schema 2
+PASS snapshot was verified against Solana mainnet genesis
+PASS window is 24 completed UTC hours
+PASS every usable pool has a verified executable owner program
+PASS all candles inside the completed window
+PASS at most 24 unique hourly candles per pool
+PASS every cohort mint has a token record
+  pools 5774 · usable 5773 · with an on-chain mint link 5772 · excluded 1
+PASS fresh @ $100 accounting is consistent
+  Fresh launches @ $100: baseline 60/60, single-program 56, switch off Pump.fun bonding curve -> 36 of 60 go dark
+PASS trending @ $100 accounting is consistent
+  Trending now @ $100: baseline 50/50, single-program 5, switch off PumpSwap AMM -> 4 of 50 go dark
+PASS listed @ $100 accounting is consistent
+  Listed memes #101–200 @ $100: baseline 85/100, single-program 59, switch off Raydium AMM v4 -> 29 of 85 go dark
+PASS fresh @ $1000 accounting is consistent
+  Fresh launches @ $1000: baseline 40/60, single-program 36, switch off Pump.fun bonding curve -> 17 of 40 go dark
+PASS trending @ $1000 accounting is consistent
+  Trending now @ $1000: baseline 50/50, single-program 9, switch off PumpSwap AMM -> 6 of 50 go dark
+PASS listed @ $1000 accounting is consistent
+  Listed memes #101–200 @ $1000: baseline 64/100, single-program 53, switch off PumpSwap AMM -> 21 of 64 go dark
+PASS fresh @ $10000 accounting is consistent
+  Fresh launches @ $10000: baseline 20/60, single-program 16, switch off PumpSwap AMM -> 10 of 20 go dark
+PASS trending @ $10000 accounting is consistent
+  Trending now @ $10000: baseline 50/50, single-program 20, switch off PumpSwap AMM -> 16 of 50 go dark
+PASS listed @ $10000 accounting is consistent
+  Listed memes #101–200 @ $10000: baseline 23/100, single-program 19, switch off PumpSwap AMM -> 14 of 23 go dark
+PASS every dark mint has no active pool outside the switched-off program
+PASS no CoinGecko key or key header in public/ or dist/
+  live getAccountInfo ABFLi2Ph8vgy8m4kYtdjYYgDFMYeqnX4k3gFpaSbcgqU owner unchanged (Pump.fun bonding curve)
+  live getAccountInfo BiPFtR8Ur1VkeNn1KKnWJdEso13GRaEgEiL8jKccFCWm owner unchanged (Pump.fun bonding curve)
+  live getAccountInfo EnD6KJViitjr943N4yiay4LYZ7djjuLpwFCQ3hvq9G9H owner unchanged (Pump.fun bonding curve)
+  live getAccountInfo 12y22NrWKkEM7evms59xr8VFcBoLu1aqspmtv77DQXv2 owner unchanged (PumpSwap AMM)
+  live getAccountInfo 5enUU5Q6FZhMa643KRhX2UrXyfs4dtCrvj9S4uSEEGCh owner unchanged (PumpSwap AMM)
+  live getAccountInfo DRAf8QxQY86h7yeHdo9GytXAF6GoTTT8oZjknwXV6dCS owner unchanged (PumpSwap AMM)
+  live getAccountInfo CqmwcyB7fGor8z7As56yXBQzWjy7MnACtmj6wuLHgV5H owner unchanged (Raydium CPMM)
+  live getAccountInfo 5dvo7afWw1xVLcZzqofokjaEpsEzBb3UukYoEnFi6Le5 owner unchanged (PumpSwap AMM)
+  live getAccountInfo CV2m2hK9wfugve2dySNLSWQuyM9R2tRwXeUTuUWzh8Dr owner unchanged (PumpSwap AMM)
+PASS live owner re-verification 9/9
+All checks passed
