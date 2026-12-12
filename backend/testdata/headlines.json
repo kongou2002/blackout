@@ -1,0 +1,5189 @@
+{
+ "snapshot": "2026-12-12-19h-071cc0aa",
+ "results": [
+  {
+   "cohort": "fresh",
+   "floor": 100,
+   "mints": 60,
+   "baseline": 60,
+   "none": 0,
+   "depth": [
+    56,
+    3,
+    1
+   ],
+   "incomplete": 0,
+   "lead": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+   "leadName": "Pump.fun bonding curve",
+   "singleLost": 36,
+   "singleLive": 24,
+   "pair": {
+    "ids": [
+     "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+     "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "lost": 50
+   },
+   "programs": [
+    {
+     "id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+     "name": "Pump.fun bonding curve",
+     "mints": 40,
+     "sole": 36
+    },
+    {
+     "id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "name": "PumpSwap AMM",
+     "mints": 15,
+     "sole": 11
+    },
+    {
+     "id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+     "name": "Meteora DAMM v2",
+     "mints": 5,
+     "sole": 5
+    },
+    {
+     "id": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+     "name": "Raydium LaunchLab",
+     "mints": 3,
+     "sole": 3
+    },
+    {
+     "id": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+     "name": "Meteora DBC",
+     "mints": 1,
+     "sole": 1
+    },
+    {
+     "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+     "name": "Meteora DLMM",
+     "mints": 1,
+     "sole": 0
+    },
+    {
+     "id": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+     "name": "Meteora DLMM Pro",
+     "mints": 1,
+     "sole": 0
+    }
+   ],
+   "rows": [
+    {
+     "mint": "Hr7rQw8y5jEn8xxuueR9VTSFN251RNUb5QEQDvcDpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "8J1McrsVvWPtT6oAU75RsjAFWN9LRkr1Cs5RA8xMpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "AbMcaM7fxZbWXSDd3BKTgLokD2U1MZWoBzKKTRaajPX7",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "DnpZLne34bkoeePRUNb5FmxD78ScgaXdL999bwT5xRWx",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "Az7gi4xE14ws5KxtYW5Qgmmb9X9WQdNJpaghUHM5pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "8HP8iq8fF5PVrAtGo9fctmwuEJzxQHoN6wb46TTCpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "FCb8PmKTTyjz3dA7puPieVA93WouZRJxxSKB5JDzJzsn",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7P51nc6qM5Yuo8e7V1AgEW6Bv5SRerp7Apswvmtqpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "GUYqupZpzPYwZRp4Po1TCbZGgySXB6J7jFL69u99pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "EMZU7JdhNPx6neXpqy5MiVd7V6UJa1MvmhrMEwmRpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "EsSXwiJBYQnrWfBEmYzs2R6Je8rMEsqnbhwDiTifpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "BThuZtnHC1v36LW9Mh6D3v1faG6uv6u7vZcwqsyVpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "DTuNRdc3qbXjgAKDiEjeEHM2dVeYfY7oLar9EKrhpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "DLa8KND2cPt3Fe1JPeALCZiCaNAHUnaKrEFthox4pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "5TPi6ij9ioUaQcCKUiZC6NbRoSHdQWsX3yXSVWmCpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "8wX4K1M3BpJsu5uFa7DRqCu3acm9zCyp9icHPDrRpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "8utgfKfzbc4WJrF5cPUgKLVe8DVJKTG65v9gM6DnxhHn",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "8vFbDNUERhrk7y8jUngyQgcdftmGKqDMAgYSsLKDCUa1",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "GqZJHiU83kNBsqdaqm4iq9jcxf1Zi29Pf9sruaz7RctA",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "375nTuVxsScaiHecpGpF5Luj6e5rLsNvM5GNdSbmpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4yATVdpz5ZW51AKVu6XKjzC1CLZ2GGhYqvSR9DKzpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4mk5WSpkNGkDRacLXm3UGJasJKw5U7t9aqGw21DFpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "B4SFAQb6VhC8XM6cTZ5i49o3wPZ3ajusdhhrTWUe9A5m",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "CkCqvvP7qNi93BXe3gCYYE4SBHXGA2qR81eUQMq6pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "afEFMxdoTSvNrvtcyAPw6C4kuReFwAeDRVwJWjHpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "Bp9eAczNwmFxLVnw4JfwkyLqXFy8km2N6r9Ndkxkpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "GTLgFVqr4sSkSk1bVDY3bgc9F6K7t5oYXmuPk6Udpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "7duRLurcdsevvPciYkhgV6EdX2to9MmjmdJxrWdMpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "HxLJsUNKfx3h6hfqPA7Losnq3BmgvSTAakPMK782pYsH",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "8QBMg2rVBMpuMussAxghL8quxK2YsaMLQ9g2R9F1pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "EWf2R4zhw4Enh13TzBrX4G4dq8egESfgD8xpRaMhpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "83NY8iHGJuGDR4vWrFd4T17xR6kYKfrUHtgGpfZspump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "H1QRaS94w1dHBDex1aYcxYYUsvzaeVx9y5ZxCgBLpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "FZnKpQaPrLkC2SPcqLGaGB4S5GmGKii5Pw3og38XVGg5",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "28iLrMJQ97Wh7s1WmmQQccMrbtwoRV4auNqDtEbopump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "92D7GZFxH7G5gmSqBo3QPGD1nbSmzaX5FjjMMsSYrune",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "5BGwP9FE3TKMX8qi8cDcNJZqxn7AmKFBtKnTJdXxMngm",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "V71b8NyeVKiyaKoCs1SnZSLUvvRVJQpWCvQS9dGpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "GTqHqT9Q286NWLCVXaY4AUfR98DmgNLhFmZahtvwpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "9dtM1NbwYvTzNTgxrJmUSQi9CER9G7nvwWRGXYWfpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "MgbE1YEzRjxDQsjBbGjhE4AdQAW88W5MWWhDZGGyBpJ",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "JZbxWcnickYQuTJoyABHjsyZ86GjHruRdvD8mQLefxG",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "ExVr2WLW9mLkrasisaNF7ZiuWM5Hh7a5JxrjyGHV12x2",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "ATKdiHEqKg4gWHs7wW8ZYLAKqkj8SdzAgVMajQen4ucL",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "3U6ubodURewpPm6suvX5sEZXucoA7W4h3w2b6oKqpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4h4rLegYKbpbzhSatsUSnkWAnUuNSRpL5fNUt8K3ALnh",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "J5yKHDTwzKk1CeGQPvuQJPcon7Ku3cnxccFvLbRP4x1T",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "FHEUeR4BqnHJyefP22SthBh2AwPyAYZsgbaFoWepn9Be",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6t5v7yyMhLhae9Dfmf72QGAu7xRL2uwM9DrTwGmfmoon",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "FF2cF9KXYhkGbKscyNYK3rJE8uZRUK2thKSSK9QsTGK8",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "27cmmuQoPpUfUsqiMBB2aDXPxVkhpHhTpJfSjeispump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "6o5RAJbnUaQ1bgPxhSLVMZG9WM5JFNJNtde9sVpgYfwK",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "FcBfKsRgM6kHuSCGRZApA66NXrxbjUp54rXn2dFuiati",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "MWxp25Q9KxzVnZiQTZFNUTXCkppkSZKxAFcvVzwiuwU",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "2Suf6f452Qp92RFDJJz2yLi3ZPPYNNtYZHNPPpGRpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4mqeAji6MYPPif9NjKgMhTwg3NmVMWJeRu2hVfXqqvsc",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7hxJ58tJLeuZmm8z65TnNapu59U1gwrZmCCB2Qa9bLSX",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "A8p4VtQtYjLD2z9jwcceHBGoFzn85JsrZLXB57Dhpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EkFy2NnWA84GMkjhQRbjmGGUwH1Jr16ktWH2ZvGasWo2",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "2iBmQswUW184tTnnEYprHPJpC9hqDkYAzXf5syvA487P",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    }
+   ]
+  },
+  {
+   "cohort": "trending",
+   "floor": 100,
+   "mints": 50,
+   "baseline": 50,
+   "none": 0,
+   "depth": [
+    5,
+    8,
+    37
+   ],
+   "incomplete": 32,
+   "lead": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "leadName": "PumpSwap AMM",
+   "singleLost": 4,
+   "singleLive": 46,
+   "pair": {
+    "ids": [
+     "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+     "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "lost": 9
+   },
+   "programs": [
+    {
+     "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+     "name": "Meteora DLMM",
+     "mints": 40,
+     "sole": 0
+    },
+    {
+     "id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "name": "PumpSwap AMM",
+     "mints": 40,
+     "sole": 4
+    },
+    {
+     "id": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+     "name": "Orca Whirlpools",
+     "mints": 26,
+     "sole": 0
+    },
+    {
+     "id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+     "name": "Pump.fun bonding curve",
+     "mints": 25,
+     "sole": 0
+    },
+    {
+     "id": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+     "name": "Meteora DLMM Pro",
+     "mints": 17,
+     "sole": 0
+    },
+    {
+     "id": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+     "name": "Raydium CLMM",
+     "mints": 14,
+     "sole": 0
+    },
+    {
+     "id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+     "name": "Raydium CPMM",
+     "mints": 12,
+     "sole": 0
+    },
+    {
+     "id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+     "name": "Meteora DAMM v2",
+     "mints": 8,
+     "sole": 0
+    },
+    {
+     "id": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+     "name": "Raydium LaunchLab",
+     "mints": 5,
+     "sole": 0
+    },
+    {
+     "id": "REALQqNEomY6cQGZJUGwywTBD2UmDT32rZcNnfxQ5N2",
+     "name": "Byreal",
+     "mints": 2,
+     "sole": 0
+    },
+    {
+     "id": "MNFSTqtC93rEfYHB6hF82sKdZpUDFWkViLByLd1k1Ms",
+     "name": "Manifest",
+     "mints": 2,
+     "sole": 0
+    },
+    {
+     "id": "Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB",
+     "name": "Meteora DAMM v1",
+     "mints": 2,
+     "sole": 0
+    },
+    {
+     "id": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+     "name": "Raydium AMM v4",
+     "mints": 2,
+     "sole": 1
+    },
+    {
+     "id": "ZERor4xhbUycZ6gb9ntrhqscUcZmAbQDjEAtCf4hbZY",
+     "name": "ZeroFi",
+     "mints": 2,
+     "sole": 0
+    }
+   ],
+   "rows": [
+    {
+     "mint": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "HSvdX4Z7UfMDcPtVZQtMNSDqchJqs6FAygCXuHCkpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "8Jx8AAHj86wbQgUTjGuj6GTTL5Ps3cqxKRTvpaJApump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+     "status": "live",
+     "programs": 6,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "HHUW3cWCeKFRZu754hpiL5K954pFLp3HXrmqhrypiTEB",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "F5tfztTnE4sYsMhZT5KrFpWvHmYSfJZoRjCuxKPbpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "CEiGQGYpAtgP6X6RSusNg17UBEAYgWBnzsNegLyTETCH",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "AUNQGCVWy4kXuaYmrpx9qgNibc3Ze2fS5oPnUTQiDBEo",
+     "status": "live",
+     "programs": 5,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "FK7bc3fR8UL8uogN2u8J9yEpEbQJKR7yKsp3G8rvpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4sWNB8zGWHkh6UnmwiEtzNxL4XrN7uK9tosbESbJFfVs",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "97FCbGhuZRr8tkAH1YK5A5rLKJXzniRA6oQWizRrETCH",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "52DmDqSRnvB359sQWmiHL7dmszjB6ikBMNjAL8ypump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "Ge87EtsjwRQbHaqQmKRno69RFTwh9bfSsm99XNxTpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+     "status": "live",
+     "programs": 8,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+     "status": "live",
+     "programs": 7,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "7cPg9yKqdpVQ2dNrcGDivuofcbu9iN8UXGHfvcpzwYqk",
+     "status": "live",
+     "programs": 5,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "9PjVeywZNMR8prDYZy29eDxeQdEcsP52dwXyKi6LEZMc",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "5YMkXAYccHSGnHn9nob9xEvv6Pvka9DZWH7nTbotTu9E",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AEtWwKRUfvgyMVDWLvNYgeTiVAC1YfRujmyssrG6pump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "7Er1ixGLadDqxENnVLPQjmS53SDH17GBuQnLUY3kpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "7gMi7ypUFGjyEcydydprhKpMoP89xHxbQGMcoZfapump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "BCdwQBAn8dYB5YjTsoB6TdHAWokxv28k2oZUodERpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5Bca3oUBDCawrf5WCShW25d2jLJ6hVLXXTn9kpLspump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5tCju6YNxHq5zrA6tGndr6F7TK42mpUFmeE31cSFpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "a3W4qutoEJA4232T2gwZUfgYJTetr96pU4SJMwppump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": true
+    }
+   ]
+  },
+  {
+   "cohort": "listed",
+   "floor": 100,
+   "mints": 100,
+   "baseline": 85,
+   "none": 15,
+   "depth": [
+    59,
+    13,
+    13
+   ],
+   "incomplete": 42,
+   "lead": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+   "leadName": "Raydium AMM v4",
+   "singleLost": 29,
+   "singleLive": 56,
+   "pair": {
+    "ids": [
+     "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"
+    ],
+    "lost": 46
+   },
+   "programs": [
+    {
+     "id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "name": "PumpSwap AMM",
+     "mints": 34,
+     "sole": 17
+    },
+    {
+     "id": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+     "name": "Raydium AMM v4",
+     "mints": 31,
+     "sole": 29
+    },
+    {
+     "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+     "name": "Meteora DLMM",
+     "mints": 21,
+     "sole": 0
+    },
+    {
+     "id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+     "name": "Raydium CPMM",
+     "mints": 17,
+     "sole": 9
+    },
+    {
+     "id": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+     "name": "Orca Whirlpools",
+     "mints": 7,
+     "sole": 0
+    },
+    {
+     "id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+     "name": "Meteora DAMM v2",
+     "mints": 6,
+     "sole": 1
+    },
+    {
+     "id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+     "name": "Pump.fun bonding curve",
+     "mints": 6,
+     "sole": 0
+    },
+    {
+     "id": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+     "name": "Raydium CLMM",
+     "mints": 3,
+     "sole": 3
+    },
+    {
+     "id": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+     "name": "Meteora DLMM Pro",
+     "mints": 2,
+     "sole": 0
+    },
+    {
+     "id": "REALQqNEomY6cQGZJUGwywTBD2UmDT32rZcNnfxQ5N2",
+     "name": "Byreal",
+     "mints": 1,
+     "sole": 0
+    },
+    {
+     "id": "Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB",
+     "name": "Meteora DAMM v1",
+     "mints": 1,
+     "sole": 0
+    }
+   ],
+   "rows": [
+    {
+     "mint": "AT13ipG8K4HDyEJm3H1ZVQV2Bw8sihewoLQReSMsYo3o",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "HcfnJxLov6tY8i1dq9uYRRZKCvxADPpovcfkyXzdpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "Bm3dgkZrjH7eaz1GBH1R2ZHkp7nZUoPNJhjekoxepump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "roNinuSrZUqNcsqVT4tkRdBR5nswruJxQEN3MqSqWYy",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6UtY9iTZMQQ5QZVrbzFnNaJntV7oySm9k97mvwnuZcxr",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "dTzEP9JU2NRDPuWtM32gaVKip2fTHBqjheU1APBpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9UNqoPEXXxEnEphmyYsZYdL5dnmAUtdiKRUchpnUF5Ph",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8Jx8AAHj86wbQgUTjGuj6GTTL5Ps3cqxKRTvpaJApump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "5wsjHxT5nW5jQuVupXUNnYszF3WoWCfGGk9LMcsCJzY8",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "3psH1Mj1f7yUfaD5gh6Zj7epE8hhrMkMETgv5TshQA4o",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "9AvytnUKsLxPxFHFqS6VLxaxt5p6BhYNr53SD2Chpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "69kdRLyP5DTRkpHraaSZAQbWmAwzF9guKjZfzMXzcbAs",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "DY9eMcfexuwBzwYVBGodT941AhK8e1ABcBifHvKjpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "ch7rTovcUK7C1zNFM7F93kXU2CByYUsJT4pwYx7pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "H8xQ6poBjB9DTPMDTKWzWPrnxu4bDEhybxiouF8Ppump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "5SVG3T9CNQsm2kEwzbRq6hASqh1oGfjqTtLXYUibpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "Dx68jydZnXJkp6Xngku8FbjFFovp9tZmXT66jrLXpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "83iBDw3ZpxqJ3pEzrbttr9fGA57tttehDAxoFyR1moon",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "7gKKy2p1SaMkRFPX7caF96YpfuMMpDj82ZpjaffuvaU5",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "CTPoyCwkjMvoJwU4xvZZqoD8tiYk6yDchySiN5gGpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "HmCxqpgxaQng3A73F7vLgJjc9sr6ACFt8CEJwWY2hMGR",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "a3W4qutoEJA4232T2gwZUfgYJTetr96pU4SJMwppump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "69G8CpUVZAxbPMiEBrfCCCH445NwFxH6PzVL693Xpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "utLyQQCPvjuCc6zeaXdsFeEC3JNdxKS3vxaZWoGdoge",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9yZ5Ru8pbmJZ6Q2DKLCGXkaLNwkm83cnJ4QCw4PFpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Cz7LGKdZPpAxonXx23ZYPW3RtDQvjcf17ZDCZEzFpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9qriMjPPAJTMCtfQnz7Mo9BsV2jAWTr2ff7yc3JWpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "7k35PSHkzijfRN6FyCFJFCYpi2nNisnQFFCgtTj8hjXY",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EsSzJa8xsyehSvVsNUy6t1KxMXgZYYaJKBAqyJxT3bid",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6yjNqPzTSanBWSa6dxVEgTjePXBrZ2FoHLDQwYwEsyM6",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "BreuhVohXX5fv6q41uyb3sojtAuGoGaiAhKBMtcrpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "9gyfbPVwwZx4y1hotNSLcqXCQNpNqqz6ZRvo8yTLpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "J3mfHoQb27xHL1xUYsoPfU1vZHbzCeK7fZYvsWeYdoge",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AZsHEMXd36Bj1EMNXhowJajpUXzrKcK57wW4ZGXVa7yR",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "6ogzHhzdrQr9Pgv6hZ2MNze7UrzBMAFyBBWUYp1Fhitx",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "8Ki8DpuWNxu9VsS3kQbarsCWMcFGWkzzA8pUPto9zBd5",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "6D7NaB2xsLd7cauWu1wKk6KBsJohJmP2qZH9GEfVi5Ui",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "Dx2bQe2UPv4k3BmcW8G2KhaL5oKsxduM5XxLSV3Sbonk",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "C2omVhcvt3DDY77S2KZzawFJQeETZofgZ4eNWWkXpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "5tCju6YNxHq5zrA6tGndr6F7TK42mpUFmeE31cSFpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "x95HN3DWvbfCBtTjGm587z8suK3ec6cwQwgZNLbWKyp",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "9JK2U7aEkp3tWaFNuaJowWRgNys5DVaKGxWk73VT5ray",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AzeNfRi7DX5HndH7dUgCxMD5sQPV7FPFH1cwDkoqpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "BULLENxRbvuwjo4DLBKBbh23cNQ4ZbpDeQKuoVXL7exN",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GKpETcy8wYHPCB228rvNrqdDR23yyn7Yux6B2rdQRYKw",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8t5C4AWDg4CroMChxdo7rG2e8nJM31QG2GG7Czx9X7x2",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "H74CYmXgMkYHYuSRsZt6RJb4NYp2u72Vw8BS5huApump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "3srdiFxca22oK1g7qdbGGe9qXy4aS9QGVdTETCBFpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "GkyPYa7NnCFbduLknCfBfP7p8564X1VZhwZYJ6CZpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "AVLhahDcDQ4m4vHM4ug63oh7xc8Jtk49Dm5hoe9Sazqr",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "E4Ap4icMLwKot8rkkTbq5JkS5kZxt5XCE3yfxbzYBjHx",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "AUdUEc98MGfEHJiJfCgMaW8gKdcfNDio8BFzGKBwjztC",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "svy5ErijNYy9hEVzxknCdwWdZ3NeXJTdpb9Ndnso17f",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "AujTJJ7aMS8LDo3bFzoyXDwT3jBALUbu4VZhzZdTZLmG",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6mJoQqcPEjiQ1hFya9oH6NBCQLhvS3mwVQWV9EcTHg9u",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7ypCq2CJ4fnbtS3z2B1W1UT2he5E3u7Md6Gy1ri7uGrQ",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "2JcXacFwt9mVAwBQ5nZkYwCyXQkRcdsYrDXn6hj22SbP",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "H9pPKejchJ9LCWpb1P8p4BmrjzCFARUmA7XtJK4pVhCZ",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AFbJW5rdaGidnF6o8ZqTtkDBpq3fotSBdJN8fGRN3VRS",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "H2c31USxu35MDkBrGph8pUDUnmzo2e4Rf4hnvL2Upump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "2pASaZVMQCusTpUc6MdfFBXSML9yKeJQZGLf8L8RyYwQ",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "85cQsFgbi8mBZxiPppbpPXuV7j1hA8tBwhjF4gKW6mHg",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "33jENUQnjoitkMFpvNJcSHyLAHFWJuHwT6E3E8CNpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "C4j7kPx9PqDnfvxe2uycJQRTAeyGwmU4DyGf21Xgpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "8wxkvAfEns76yBzu4MnbV7VnXWjg3iDPA9uwAQ6cpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "F2k82EcxLtzekq1bfoGVdgp6EXZ5dLT1jE7g3LvQpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6AUURRdHb9TrfPHv9AMofa8NEVoZDXcsbWKcUBpFSRXs",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8opvqaWysX1oYbXuTL8PHaoaTiXD69VFYAX4smPebonk",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DitHyRMQiSDhn5cnKMJV2CDDt6sVct96YrECiM49pump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "GWTP6M5bxhaJ1k2Kxvf8hhYaHE6jZMhh4cKzFuCpnc83",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8doS8nzmgVZEaACxALkbK5fZtw4UuoRp4Yt8NEaXfDMb",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "A13oRB9FFaiUjfi6LdCg6p9ka1u8SfGkUFs4SKvPpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "9dLuVbJMd4ZpTpFgmaFHAGSsFwVjtcnzFWaLAA1expHg",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "EGedTSu2zdFNT1k7phURksCpcwHNyxepLzSMYGApump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9fJAWKQpkY93hfuZxrHfh5wEh2AV9vjkWNQfzfbziHd2",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DD3AC2Cmr5rXzJ6ErRHeryx3ASLVMhSBALiUqeKcpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "BpdHpqznEgYPXZNrJVRZvBhdWoafYLVVuLxTQo34pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7d1vpt5eri79nETcL74Punhp3mGkeBgUkMdPWep6pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "7XJiwLDrjzxDYdZipnJXzpr1iDTmK55XixSFAa7JgNEL",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "Cjrrc595e9R47EZ3gkbUmL6ZZpLSxiXg16v2Y3Aapump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "7b36cKRYFZsMp3vLByVwfVQxW2ndcYth5rhPnyypump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "5ToDNkiBAK6k697RRyngTburU7yZNFZFx7jzsD1Uc7pK",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "HzQQyPcBZgqiarw9R8jYDqb89xLUsyHAwezk8CvEpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "2fUFhZyd47Mapv9wcfXh5gnQwFXtqcYu9xAN4THBpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "79hQSeQtMsVLFH8vCT8LysFnJDqiwSxQyTA7cMVgyaHB",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "39HqgQ18g9R33sUfKq1TjX4sbKrgTb4YntnBCFhURJvy",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EsP4kJfKUDLfX274WoBSiiEy74Sh4tZKUCDjfULHpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "3qZ4Abv6WJRPdqSh2i7NgtafjpzcXoEb37Z2zwwwpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "3bHzNdUb9Ko2EZyYvg2okPHQt1tJP8CFLZfkKrvBNtAc",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GnM6XZ7DN9KSPW2ZVMNqCggsxjnxHMGb2t4kiWrUpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    }
+   ]
+  },
+  {
+   "cohort": "fresh",
+   "floor": 1000,
+   "mints": 60,
+   "baseline": 40,
+   "none": 20,
+   "depth": [
+    36,
+    3,
+    1
+   ],
+   "incomplete": 0,
+   "lead": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+   "leadName": "Pump.fun bonding curve",
+   "singleLost": 17,
+   "singleLive": 23,
+   "pair": {
+    "ids": [
+     "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+     "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+    ],
+    "lost": 31
+   },
+   "programs": [
+    {
+     "id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+     "name": "Pump.fun bonding curve",
+     "mints": 21,
+     "sole": 17
+    },
+    {
+     "id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "name": "PumpSwap AMM",
+     "mints": 15,
+     "sole": 11
+    },
+    {
+     "id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+     "name": "Meteora DAMM v2",
+     "mints": 5,
+     "sole": 5
+    },
+    {
+     "id": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+     "name": "Raydium LaunchLab",
+     "mints": 2,
+     "sole": 2
+    },
+    {
+     "id": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+     "name": "Meteora DBC",
+     "mints": 1,
+     "sole": 1
+    },
+    {
+     "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+     "name": "Meteora DLMM",
+     "mints": 1,
+     "sole": 0
+    },
+    {
+     "id": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+     "name": "Meteora DLMM Pro",
+     "mints": 1,
+     "sole": 0
+    }
+   ],
+   "rows": [
+    {
+     "mint": "Hr7rQw8y5jEn8xxuueR9VTSFN251RNUb5QEQDvcDpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8J1McrsVvWPtT6oAU75RsjAFWN9LRkr1Cs5RA8xMpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AbMcaM7fxZbWXSDd3BKTgLokD2U1MZWoBzKKTRaajPX7",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DnpZLne34bkoeePRUNb5FmxD78ScgaXdL999bwT5xRWx",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "Az7gi4xE14ws5KxtYW5Qgmmb9X9WQdNJpaghUHM5pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8HP8iq8fF5PVrAtGo9fctmwuEJzxQHoN6wb46TTCpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "FCb8PmKTTyjz3dA7puPieVA93WouZRJxxSKB5JDzJzsn",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7P51nc6qM5Yuo8e7V1AgEW6Bv5SRerp7Apswvmtqpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GUYqupZpzPYwZRp4Po1TCbZGgySXB6J7jFL69u99pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EMZU7JdhNPx6neXpqy5MiVd7V6UJa1MvmhrMEwmRpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EsSXwiJBYQnrWfBEmYzs2R6Je8rMEsqnbhwDiTifpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "BThuZtnHC1v36LW9Mh6D3v1faG6uv6u7vZcwqsyVpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DTuNRdc3qbXjgAKDiEjeEHM2dVeYfY7oLar9EKrhpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DLa8KND2cPt3Fe1JPeALCZiCaNAHUnaKrEFthox4pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "5TPi6ij9ioUaQcCKUiZC6NbRoSHdQWsX3yXSVWmCpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8wX4K1M3BpJsu5uFa7DRqCu3acm9zCyp9icHPDrRpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8utgfKfzbc4WJrF5cPUgKLVe8DVJKTG65v9gM6DnxhHn",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8vFbDNUERhrk7y8jUngyQgcdftmGKqDMAgYSsLKDCUa1",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GqZJHiU83kNBsqdaqm4iq9jcxf1Zi29Pf9sruaz7RctA",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "375nTuVxsScaiHecpGpF5Luj6e5rLsNvM5GNdSbmpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "4yATVdpz5ZW51AKVu6XKjzC1CLZ2GGhYqvSR9DKzpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4mk5WSpkNGkDRacLXm3UGJasJKw5U7t9aqGw21DFpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "B4SFAQb6VhC8XM6cTZ5i49o3wPZ3ajusdhhrTWUe9A5m",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "CkCqvvP7qNi93BXe3gCYYE4SBHXGA2qR81eUQMq6pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "afEFMxdoTSvNrvtcyAPw6C4kuReFwAeDRVwJWjHpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "Bp9eAczNwmFxLVnw4JfwkyLqXFy8km2N6r9Ndkxkpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "GTLgFVqr4sSkSk1bVDY3bgc9F6K7t5oYXmuPk6Udpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "7duRLurcdsevvPciYkhgV6EdX2to9MmjmdJxrWdMpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "HxLJsUNKfx3h6hfqPA7Losnq3BmgvSTAakPMK782pYsH",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "8QBMg2rVBMpuMussAxghL8quxK2YsaMLQ9g2R9F1pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "EWf2R4zhw4Enh13TzBrX4G4dq8egESfgD8xpRaMhpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "83NY8iHGJuGDR4vWrFd4T17xR6kYKfrUHtgGpfZspump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "H1QRaS94w1dHBDex1aYcxYYUsvzaeVx9y5ZxCgBLpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "FZnKpQaPrLkC2SPcqLGaGB4S5GmGKii5Pw3og38XVGg5",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "28iLrMJQ97Wh7s1WmmQQccMrbtwoRV4auNqDtEbopump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "92D7GZFxH7G5gmSqBo3QPGD1nbSmzaX5FjjMMsSYrune",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "5BGwP9FE3TKMX8qi8cDcNJZqxn7AmKFBtKnTJdXxMngm",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "V71b8NyeVKiyaKoCs1SnZSLUvvRVJQpWCvQS9dGpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "GTqHqT9Q286NWLCVXaY4AUfR98DmgNLhFmZahtvwpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "9dtM1NbwYvTzNTgxrJmUSQi9CER9G7nvwWRGXYWfpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "MgbE1YEzRjxDQsjBbGjhE4AdQAW88W5MWWhDZGGyBpJ",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "JZbxWcnickYQuTJoyABHjsyZ86GjHruRdvD8mQLefxG",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "ExVr2WLW9mLkrasisaNF7ZiuWM5Hh7a5JxrjyGHV12x2",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "ATKdiHEqKg4gWHs7wW8ZYLAKqkj8SdzAgVMajQen4ucL",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "3U6ubodURewpPm6suvX5sEZXucoA7W4h3w2b6oKqpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4h4rLegYKbpbzhSatsUSnkWAnUuNSRpL5fNUt8K3ALnh",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "J5yKHDTwzKk1CeGQPvuQJPcon7Ku3cnxccFvLbRP4x1T",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "FHEUeR4BqnHJyefP22SthBh2AwPyAYZsgbaFoWepn9Be",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6t5v7yyMhLhae9Dfmf72QGAu7xRL2uwM9DrTwGmfmoon",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "FF2cF9KXYhkGbKscyNYK3rJE8uZRUK2thKSSK9QsTGK8",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "27cmmuQoPpUfUsqiMBB2aDXPxVkhpHhTpJfSjeispump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "6o5RAJbnUaQ1bgPxhSLVMZG9WM5JFNJNtde9sVpgYfwK",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "FcBfKsRgM6kHuSCGRZApA66NXrxbjUp54rXn2dFuiati",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "MWxp25Q9KxzVnZiQTZFNUTXCkppkSZKxAFcvVzwiuwU",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "2Suf6f452Qp92RFDJJz2yLi3ZPPYNNtYZHNPPpGRpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4mqeAji6MYPPif9NjKgMhTwg3NmVMWJeRu2hVfXqqvsc",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7hxJ58tJLeuZmm8z65TnNapu59U1gwrZmCCB2Qa9bLSX",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "A8p4VtQtYjLD2z9jwcceHBGoFzn85JsrZLXB57Dhpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EkFy2NnWA84GMkjhQRbjmGGUwH1Jr16ktWH2ZvGasWo2",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "2iBmQswUW184tTnnEYprHPJpC9hqDkYAzXf5syvA487P",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    }
+   ]
+  },
+  {
+   "cohort": "trending",
+   "floor": 1000,
+   "mints": 50,
+   "baseline": 50,
+   "none": 0,
+   "depth": [
+    9,
+    10,
+    31
+   ],
+   "incomplete": 32,
+   "lead": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "leadName": "PumpSwap AMM",
+   "singleLost": 6,
+   "singleLive": 44,
+   "pair": {
+    "ids": [
+     "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"
+    ],
+    "lost": 14
+   },
+   "programs": [
+    {
+     "id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "name": "PumpSwap AMM",
+     "mints": 40,
+     "sole": 6
+    },
+    {
+     "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+     "name": "Meteora DLMM",
+     "mints": 36,
+     "sole": 0
+    },
+    {
+     "id": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+     "name": "Orca Whirlpools",
+     "mints": 18,
+     "sole": 0
+    },
+    {
+     "id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+     "name": "Pump.fun bonding curve",
+     "mints": 18,
+     "sole": 0
+    },
+    {
+     "id": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+     "name": "Raydium CLMM",
+     "mints": 13,
+     "sole": 0
+    },
+    {
+     "id": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+     "name": "Meteora DLMM Pro",
+     "mints": 12,
+     "sole": 0
+    },
+    {
+     "id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+     "name": "Raydium CPMM",
+     "mints": 10,
+     "sole": 2
+    },
+    {
+     "id": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+     "name": "Raydium LaunchLab",
+     "mints": 4,
+     "sole": 0
+    },
+    {
+     "id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+     "name": "Meteora DAMM v2",
+     "mints": 3,
+     "sole": 0
+    },
+    {
+     "id": "MNFSTqtC93rEfYHB6hF82sKdZpUDFWkViLByLd1k1Ms",
+     "name": "Manifest",
+     "mints": 2,
+     "sole": 0
+    },
+    {
+     "id": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+     "name": "Raydium AMM v4",
+     "mints": 2,
+     "sole": 1
+    },
+    {
+     "id": "ZERor4xhbUycZ6gb9ntrhqscUcZmAbQDjEAtCf4hbZY",
+     "name": "ZeroFi",
+     "mints": 2,
+     "sole": 0
+    },
+    {
+     "id": "REALQqNEomY6cQGZJUGwywTBD2UmDT32rZcNnfxQ5N2",
+     "name": "Byreal",
+     "mints": 1,
+     "sole": 0
+    },
+    {
+     "id": "Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB",
+     "name": "Meteora DAMM v1",
+     "mints": 1,
+     "sole": 0
+    }
+   ],
+   "rows": [
+    {
+     "mint": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "HSvdX4Z7UfMDcPtVZQtMNSDqchJqs6FAygCXuHCkpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "8Jx8AAHj86wbQgUTjGuj6GTTL5Ps3cqxKRTvpaJApump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+     "status": "live",
+     "programs": 5,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "HHUW3cWCeKFRZu754hpiL5K954pFLp3HXrmqhrypiTEB",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "F5tfztTnE4sYsMhZT5KrFpWvHmYSfJZoRjCuxKPbpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "CEiGQGYpAtgP6X6RSusNg17UBEAYgWBnzsNegLyTETCH",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "AUNQGCVWy4kXuaYmrpx9qgNibc3Ze2fS5oPnUTQiDBEo",
+     "status": "live",
+     "programs": 5,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "FK7bc3fR8UL8uogN2u8J9yEpEbQJKR7yKsp3G8rvpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4sWNB8zGWHkh6UnmwiEtzNxL4XrN7uK9tosbESbJFfVs",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "97FCbGhuZRr8tkAH1YK5A5rLKJXzniRA6oQWizRrETCH",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "52DmDqSRnvB359sQWmiHL7dmszjB6ikBMNjAL8ypump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "Ge87EtsjwRQbHaqQmKRno69RFTwh9bfSsm99XNxTpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+     "status": "live",
+     "programs": 8,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+     "status": "live",
+     "programs": 7,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "7cPg9yKqdpVQ2dNrcGDivuofcbu9iN8UXGHfvcpzwYqk",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "9PjVeywZNMR8prDYZy29eDxeQdEcsP52dwXyKi6LEZMc",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "5YMkXAYccHSGnHn9nob9xEvv6Pvka9DZWH7nTbotTu9E",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AEtWwKRUfvgyMVDWLvNYgeTiVAC1YfRujmyssrG6pump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "7Er1ixGLadDqxENnVLPQjmS53SDH17GBuQnLUY3kpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "7gMi7ypUFGjyEcydydprhKpMoP89xHxbQGMcoZfapump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "BCdwQBAn8dYB5YjTsoB6TdHAWokxv28k2oZUodERpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5Bca3oUBDCawrf5WCShW25d2jLJ6hVLXXTn9kpLspump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5tCju6YNxHq5zrA6tGndr6F7TK42mpUFmeE31cSFpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "a3W4qutoEJA4232T2gwZUfgYJTetr96pU4SJMwppump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    }
+   ]
+  },
+  {
+   "cohort": "listed",
+   "floor": 1000,
+   "mints": 100,
+   "baseline": 64,
+   "none": 36,
+   "depth": [
+    53,
+    6,
+    5
+   ],
+   "incomplete": 42,
+   "lead": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "leadName": "PumpSwap AMM",
+   "singleLost": 21,
+   "singleLive": 43,
+   "pair": {
+    "ids": [
+     "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"
+    ],
+    "lost": 39
+   },
+   "programs": [
+    {
+     "id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "name": "PumpSwap AMM",
+     "mints": 29,
+     "sole": 21
+    },
+    {
+     "id": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+     "name": "Raydium AMM v4",
+     "mints": 19,
+     "sole": 18
+    },
+    {
+     "id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+     "name": "Raydium CPMM",
+     "mints": 13,
+     "sole": 10
+    },
+    {
+     "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+     "name": "Meteora DLMM",
+     "mints": 9,
+     "sole": 0
+    },
+    {
+     "id": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+     "name": "Orca Whirlpools",
+     "mints": 3,
+     "sole": 0
+    },
+    {
+     "id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+     "name": "Meteora DAMM v2",
+     "mints": 2,
+     "sole": 2
+    },
+    {
+     "id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+     "name": "Pump.fun bonding curve",
+     "mints": 2,
+     "sole": 0
+    },
+    {
+     "id": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+     "name": "Raydium CLMM",
+     "mints": 2,
+     "sole": 2
+    },
+    {
+     "id": "Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB",
+     "name": "Meteora DAMM v1",
+     "mints": 1,
+     "sole": 0
+    },
+    {
+     "id": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+     "name": "Meteora DLMM Pro",
+     "mints": 1,
+     "sole": 0
+    }
+   ],
+   "rows": [
+    {
+     "mint": "AT13ipG8K4HDyEJm3H1ZVQV2Bw8sihewoLQReSMsYo3o",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "HcfnJxLov6tY8i1dq9uYRRZKCvxADPpovcfkyXzdpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "Bm3dgkZrjH7eaz1GBH1R2ZHkp7nZUoPNJhjekoxepump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "roNinuSrZUqNcsqVT4tkRdBR5nswruJxQEN3MqSqWYy",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6UtY9iTZMQQ5QZVrbzFnNaJntV7oySm9k97mvwnuZcxr",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "dTzEP9JU2NRDPuWtM32gaVKip2fTHBqjheU1APBpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "9UNqoPEXXxEnEphmyYsZYdL5dnmAUtdiKRUchpnUF5Ph",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8Jx8AAHj86wbQgUTjGuj6GTTL5Ps3cqxKRTvpaJApump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5wsjHxT5nW5jQuVupXUNnYszF3WoWCfGGk9LMcsCJzY8",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "3psH1Mj1f7yUfaD5gh6Zj7epE8hhrMkMETgv5TshQA4o",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "9AvytnUKsLxPxFHFqS6VLxaxt5p6BhYNr53SD2Chpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "69kdRLyP5DTRkpHraaSZAQbWmAwzF9guKjZfzMXzcbAs",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "DY9eMcfexuwBzwYVBGodT941AhK8e1ABcBifHvKjpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "ch7rTovcUK7C1zNFM7F93kXU2CByYUsJT4pwYx7pump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "H8xQ6poBjB9DTPMDTKWzWPrnxu4bDEhybxiouF8Ppump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5SVG3T9CNQsm2kEwzbRq6hASqh1oGfjqTtLXYUibpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Dx68jydZnXJkp6Xngku8FbjFFovp9tZmXT66jrLXpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "83iBDw3ZpxqJ3pEzrbttr9fGA57tttehDAxoFyR1moon",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7gKKy2p1SaMkRFPX7caF96YpfuMMpDj82ZpjaffuvaU5",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "CTPoyCwkjMvoJwU4xvZZqoD8tiYk6yDchySiN5gGpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "HmCxqpgxaQng3A73F7vLgJjc9sr6ACFt8CEJwWY2hMGR",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "a3W4qutoEJA4232T2gwZUfgYJTetr96pU4SJMwppump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "69G8CpUVZAxbPMiEBrfCCCH445NwFxH6PzVL693Xpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "utLyQQCPvjuCc6zeaXdsFeEC3JNdxKS3vxaZWoGdoge",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "9yZ5Ru8pbmJZ6Q2DKLCGXkaLNwkm83cnJ4QCw4PFpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Cz7LGKdZPpAxonXx23ZYPW3RtDQvjcf17ZDCZEzFpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9qriMjPPAJTMCtfQnz7Mo9BsV2jAWTr2ff7yc3JWpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "7k35PSHkzijfRN6FyCFJFCYpi2nNisnQFFCgtTj8hjXY",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "EsSzJa8xsyehSvVsNUy6t1KxMXgZYYaJKBAqyJxT3bid",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6yjNqPzTSanBWSa6dxVEgTjePXBrZ2FoHLDQwYwEsyM6",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "BreuhVohXX5fv6q41uyb3sojtAuGoGaiAhKBMtcrpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9gyfbPVwwZx4y1hotNSLcqXCQNpNqqz6ZRvo8yTLpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "J3mfHoQb27xHL1xUYsoPfU1vZHbzCeK7fZYvsWeYdoge",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AZsHEMXd36Bj1EMNXhowJajpUXzrKcK57wW4ZGXVa7yR",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "6ogzHhzdrQr9Pgv6hZ2MNze7UrzBMAFyBBWUYp1Fhitx",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "8Ki8DpuWNxu9VsS3kQbarsCWMcFGWkzzA8pUPto9zBd5",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6D7NaB2xsLd7cauWu1wKk6KBsJohJmP2qZH9GEfVi5Ui",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Dx2bQe2UPv4k3BmcW8G2KhaL5oKsxduM5XxLSV3Sbonk",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "C2omVhcvt3DDY77S2KZzawFJQeETZofgZ4eNWWkXpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5tCju6YNxHq5zrA6tGndr6F7TK42mpUFmeE31cSFpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "x95HN3DWvbfCBtTjGm587z8suK3ec6cwQwgZNLbWKyp",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "9JK2U7aEkp3tWaFNuaJowWRgNys5DVaKGxWk73VT5ray",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AzeNfRi7DX5HndH7dUgCxMD5sQPV7FPFH1cwDkoqpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "BULLENxRbvuwjo4DLBKBbh23cNQ4ZbpDeQKuoVXL7exN",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GKpETcy8wYHPCB228rvNrqdDR23yyn7Yux6B2rdQRYKw",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8t5C4AWDg4CroMChxdo7rG2e8nJM31QG2GG7Czx9X7x2",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "H74CYmXgMkYHYuSRsZt6RJb4NYp2u72Vw8BS5huApump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "3srdiFxca22oK1g7qdbGGe9qXy4aS9QGVdTETCBFpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GkyPYa7NnCFbduLknCfBfP7p8564X1VZhwZYJ6CZpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "AVLhahDcDQ4m4vHM4ug63oh7xc8Jtk49Dm5hoe9Sazqr",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "E4Ap4icMLwKot8rkkTbq5JkS5kZxt5XCE3yfxbzYBjHx",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "AUdUEc98MGfEHJiJfCgMaW8gKdcfNDio8BFzGKBwjztC",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "svy5ErijNYy9hEVzxknCdwWdZ3NeXJTdpb9Ndnso17f",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "AujTJJ7aMS8LDo3bFzoyXDwT3jBALUbu4VZhzZdTZLmG",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6mJoQqcPEjiQ1hFya9oH6NBCQLhvS3mwVQWV9EcTHg9u",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "7ypCq2CJ4fnbtS3z2B1W1UT2he5E3u7Md6Gy1ri7uGrQ",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "2JcXacFwt9mVAwBQ5nZkYwCyXQkRcdsYrDXn6hj22SbP",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "H9pPKejchJ9LCWpb1P8p4BmrjzCFARUmA7XtJK4pVhCZ",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AFbJW5rdaGidnF6o8ZqTtkDBpq3fotSBdJN8fGRN3VRS",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "H2c31USxu35MDkBrGph8pUDUnmzo2e4Rf4hnvL2Upump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "2pASaZVMQCusTpUc6MdfFBXSML9yKeJQZGLf8L8RyYwQ",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "85cQsFgbi8mBZxiPppbpPXuV7j1hA8tBwhjF4gKW6mHg",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "33jENUQnjoitkMFpvNJcSHyLAHFWJuHwT6E3E8CNpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "C4j7kPx9PqDnfvxe2uycJQRTAeyGwmU4DyGf21Xgpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8wxkvAfEns76yBzu4MnbV7VnXWjg3iDPA9uwAQ6cpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "F2k82EcxLtzekq1bfoGVdgp6EXZ5dLT1jE7g3LvQpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6AUURRdHb9TrfPHv9AMofa8NEVoZDXcsbWKcUBpFSRXs",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8opvqaWysX1oYbXuTL8PHaoaTiXD69VFYAX4smPebonk",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DitHyRMQiSDhn5cnKMJV2CDDt6sVct96YrECiM49pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GWTP6M5bxhaJ1k2Kxvf8hhYaHE6jZMhh4cKzFuCpnc83",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8doS8nzmgVZEaACxALkbK5fZtw4UuoRp4Yt8NEaXfDMb",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "A13oRB9FFaiUjfi6LdCg6p9ka1u8SfGkUFs4SKvPpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "9dLuVbJMd4ZpTpFgmaFHAGSsFwVjtcnzFWaLAA1expHg",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EGedTSu2zdFNT1k7phURksCpcwHNyxepLzSMYGApump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9fJAWKQpkY93hfuZxrHfh5wEh2AV9vjkWNQfzfbziHd2",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DD3AC2Cmr5rXzJ6ErRHeryx3ASLVMhSBALiUqeKcpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "BpdHpqznEgYPXZNrJVRZvBhdWoafYLVVuLxTQo34pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7d1vpt5eri79nETcL74Punhp3mGkeBgUkMdPWep6pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7XJiwLDrjzxDYdZipnJXzpr1iDTmK55XixSFAa7JgNEL",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Cjrrc595e9R47EZ3gkbUmL6ZZpLSxiXg16v2Y3Aapump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7b36cKRYFZsMp3vLByVwfVQxW2ndcYth5rhPnyypump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "5ToDNkiBAK6k697RRyngTburU7yZNFZFx7jzsD1Uc7pK",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "HzQQyPcBZgqiarw9R8jYDqb89xLUsyHAwezk8CvEpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "2fUFhZyd47Mapv9wcfXh5gnQwFXtqcYu9xAN4THBpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "79hQSeQtMsVLFH8vCT8LysFnJDqiwSxQyTA7cMVgyaHB",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "39HqgQ18g9R33sUfKq1TjX4sbKrgTb4YntnBCFhURJvy",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EsP4kJfKUDLfX274WoBSiiEy74Sh4tZKUCDjfULHpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "3qZ4Abv6WJRPdqSh2i7NgtafjpzcXoEb37Z2zwwwpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "3bHzNdUb9Ko2EZyYvg2okPHQt1tJP8CFLZfkKrvBNtAc",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "GnM6XZ7DN9KSPW2ZVMNqCggsxjnxHMGb2t4kiWrUpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    }
+   ]
+  },
+  {
+   "cohort": "fresh",
+   "floor": 10000,
+   "mints": 60,
+   "baseline": 20,
+   "none": 40,
+   "depth": [
+    16,
+    3,
+    1
+   ],
+   "incomplete": 0,
+   "lead": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "leadName": "PumpSwap AMM",
+   "singleLost": 10,
+   "singleLive": 10,
+   "pair": {
+    "ids": [
+     "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG"
+    ],
+    "lost": 15
+   },
+   "programs": [
+    {
+     "id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "name": "PumpSwap AMM",
+     "mints": 14,
+     "sole": 10
+    },
+    {
+     "id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+     "name": "Meteora DAMM v2",
+     "mints": 5,
+     "sole": 5
+    },
+    {
+     "id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+     "name": "Pump.fun bonding curve",
+     "mints": 5,
+     "sole": 1
+    },
+    {
+     "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+     "name": "Meteora DLMM",
+     "mints": 1,
+     "sole": 0
+    },
+    {
+     "id": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+     "name": "Meteora DLMM Pro",
+     "mints": 1,
+     "sole": 0
+    }
+   ],
+   "rows": [
+    {
+     "mint": "Hr7rQw8y5jEn8xxuueR9VTSFN251RNUb5QEQDvcDpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8J1McrsVvWPtT6oAU75RsjAFWN9LRkr1Cs5RA8xMpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AbMcaM7fxZbWXSDd3BKTgLokD2U1MZWoBzKKTRaajPX7",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DnpZLne34bkoeePRUNb5FmxD78ScgaXdL999bwT5xRWx",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "Az7gi4xE14ws5KxtYW5Qgmmb9X9WQdNJpaghUHM5pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8HP8iq8fF5PVrAtGo9fctmwuEJzxQHoN6wb46TTCpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "FCb8PmKTTyjz3dA7puPieVA93WouZRJxxSKB5JDzJzsn",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7P51nc6qM5Yuo8e7V1AgEW6Bv5SRerp7Apswvmtqpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GUYqupZpzPYwZRp4Po1TCbZGgySXB6J7jFL69u99pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EMZU7JdhNPx6neXpqy5MiVd7V6UJa1MvmhrMEwmRpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EsSXwiJBYQnrWfBEmYzs2R6Je8rMEsqnbhwDiTifpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "BThuZtnHC1v36LW9Mh6D3v1faG6uv6u7vZcwqsyVpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DTuNRdc3qbXjgAKDiEjeEHM2dVeYfY7oLar9EKrhpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DLa8KND2cPt3Fe1JPeALCZiCaNAHUnaKrEFthox4pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "5TPi6ij9ioUaQcCKUiZC6NbRoSHdQWsX3yXSVWmCpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8wX4K1M3BpJsu5uFa7DRqCu3acm9zCyp9icHPDrRpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8utgfKfzbc4WJrF5cPUgKLVe8DVJKTG65v9gM6DnxhHn",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8vFbDNUERhrk7y8jUngyQgcdftmGKqDMAgYSsLKDCUa1",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GqZJHiU83kNBsqdaqm4iq9jcxf1Zi29Pf9sruaz7RctA",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "375nTuVxsScaiHecpGpF5Luj6e5rLsNvM5GNdSbmpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "4yATVdpz5ZW51AKVu6XKjzC1CLZ2GGhYqvSR9DKzpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "4mk5WSpkNGkDRacLXm3UGJasJKw5U7t9aqGw21DFpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "B4SFAQb6VhC8XM6cTZ5i49o3wPZ3ajusdhhrTWUe9A5m",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "CkCqvvP7qNi93BXe3gCYYE4SBHXGA2qR81eUQMq6pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "afEFMxdoTSvNrvtcyAPw6C4kuReFwAeDRVwJWjHpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "Bp9eAczNwmFxLVnw4JfwkyLqXFy8km2N6r9Ndkxkpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GTLgFVqr4sSkSk1bVDY3bgc9F6K7t5oYXmuPk6Udpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7duRLurcdsevvPciYkhgV6EdX2to9MmjmdJxrWdMpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "HxLJsUNKfx3h6hfqPA7Losnq3BmgvSTAakPMK782pYsH",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8QBMg2rVBMpuMussAxghL8quxK2YsaMLQ9g2R9F1pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EWf2R4zhw4Enh13TzBrX4G4dq8egESfgD8xpRaMhpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "83NY8iHGJuGDR4vWrFd4T17xR6kYKfrUHtgGpfZspump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "H1QRaS94w1dHBDex1aYcxYYUsvzaeVx9y5ZxCgBLpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "FZnKpQaPrLkC2SPcqLGaGB4S5GmGKii5Pw3og38XVGg5",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "28iLrMJQ97Wh7s1WmmQQccMrbtwoRV4auNqDtEbopump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "92D7GZFxH7G5gmSqBo3QPGD1nbSmzaX5FjjMMsSYrune",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "5BGwP9FE3TKMX8qi8cDcNJZqxn7AmKFBtKnTJdXxMngm",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "V71b8NyeVKiyaKoCs1SnZSLUvvRVJQpWCvQS9dGpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GTqHqT9Q286NWLCVXaY4AUfR98DmgNLhFmZahtvwpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9dtM1NbwYvTzNTgxrJmUSQi9CER9G7nvwWRGXYWfpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "MgbE1YEzRjxDQsjBbGjhE4AdQAW88W5MWWhDZGGyBpJ",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "JZbxWcnickYQuTJoyABHjsyZ86GjHruRdvD8mQLefxG",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "ExVr2WLW9mLkrasisaNF7ZiuWM5Hh7a5JxrjyGHV12x2",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "ATKdiHEqKg4gWHs7wW8ZYLAKqkj8SdzAgVMajQen4ucL",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "3U6ubodURewpPm6suvX5sEZXucoA7W4h3w2b6oKqpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4h4rLegYKbpbzhSatsUSnkWAnUuNSRpL5fNUt8K3ALnh",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "J5yKHDTwzKk1CeGQPvuQJPcon7Ku3cnxccFvLbRP4x1T",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "FHEUeR4BqnHJyefP22SthBh2AwPyAYZsgbaFoWepn9Be",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6t5v7yyMhLhae9Dfmf72QGAu7xRL2uwM9DrTwGmfmoon",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "FF2cF9KXYhkGbKscyNYK3rJE8uZRUK2thKSSK9QsTGK8",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "27cmmuQoPpUfUsqiMBB2aDXPxVkhpHhTpJfSjeispump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "6o5RAJbnUaQ1bgPxhSLVMZG9WM5JFNJNtde9sVpgYfwK",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "FcBfKsRgM6kHuSCGRZApA66NXrxbjUp54rXn2dFuiati",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "MWxp25Q9KxzVnZiQTZFNUTXCkppkSZKxAFcvVzwiuwU",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "2Suf6f452Qp92RFDJJz2yLi3ZPPYNNtYZHNPPpGRpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4mqeAji6MYPPif9NjKgMhTwg3NmVMWJeRu2hVfXqqvsc",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "7hxJ58tJLeuZmm8z65TnNapu59U1gwrZmCCB2Qa9bLSX",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "A8p4VtQtYjLD2z9jwcceHBGoFzn85JsrZLXB57Dhpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "EkFy2NnWA84GMkjhQRbjmGGUwH1Jr16ktWH2ZvGasWo2",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "2iBmQswUW184tTnnEYprHPJpC9hqDkYAzXf5syvA487P",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    }
+   ]
+  },
+  {
+   "cohort": "trending",
+   "floor": 10000,
+   "mints": 50,
+   "baseline": 50,
+   "none": 0,
+   "depth": [
+    20,
+    11,
+    19
+   ],
+   "incomplete": 32,
+   "lead": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "leadName": "PumpSwap AMM",
+   "singleLost": 16,
+   "singleLive": 34,
+   "pair": {
+    "ids": [
+     "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"
+    ],
+    "lost": 25
+   },
+   "programs": [
+    {
+     "id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "name": "PumpSwap AMM",
+     "mints": 39,
+     "sole": 16
+    },
+    {
+     "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+     "name": "Meteora DLMM",
+     "mints": 29,
+     "sole": 0
+    },
+    {
+     "id": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+     "name": "Orca Whirlpools",
+     "mints": 12,
+     "sole": 0
+    },
+    {
+     "id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+     "name": "Pump.fun bonding curve",
+     "mints": 12,
+     "sole": 0
+    },
+    {
+     "id": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+     "name": "Meteora DLMM Pro",
+     "mints": 9,
+     "sole": 0
+    },
+    {
+     "id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+     "name": "Raydium CPMM",
+     "mints": 8,
+     "sole": 2
+    },
+    {
+     "id": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+     "name": "Raydium CLMM",
+     "mints": 7,
+     "sole": 0
+    },
+    {
+     "id": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+     "name": "Raydium AMM v4",
+     "mints": 2,
+     "sole": 2
+    },
+    {
+     "id": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+     "name": "Raydium LaunchLab",
+     "mints": 2,
+     "sole": 0
+    },
+    {
+     "id": "ZERor4xhbUycZ6gb9ntrhqscUcZmAbQDjEAtCf4hbZY",
+     "name": "ZeroFi",
+     "mints": 2,
+     "sole": 0
+    },
+    {
+     "id": "REALQqNEomY6cQGZJUGwywTBD2UmDT32rZcNnfxQ5N2",
+     "name": "Byreal",
+     "mints": 1,
+     "sole": 0
+    },
+    {
+     "id": "MNFSTqtC93rEfYHB6hF82sKdZpUDFWkViLByLd1k1Ms",
+     "name": "Manifest",
+     "mints": 1,
+     "sole": 0
+    },
+    {
+     "id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+     "name": "Meteora DAMM v2",
+     "mints": 1,
+     "sole": 0
+    }
+   ],
+   "rows": [
+    {
+     "mint": "3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump",
+     "status": "live",
+     "programs": 6,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "HSvdX4Z7UfMDcPtVZQtMNSDqchJqs6FAygCXuHCkpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "8Jx8AAHj86wbQgUTjGuj6GTTL5Ps3cqxKRTvpaJApump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "HHUW3cWCeKFRZu754hpiL5K954pFLp3HXrmqhrypiTEB",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "F5tfztTnE4sYsMhZT5KrFpWvHmYSfJZoRjCuxKPbpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "CEiGQGYpAtgP6X6RSusNg17UBEAYgWBnzsNegLyTETCH",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "AUNQGCVWy4kXuaYmrpx9qgNibc3Ze2fS5oPnUTQiDBEo",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "FK7bc3fR8UL8uogN2u8J9yEpEbQJKR7yKsp3G8rvpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "4sWNB8zGWHkh6UnmwiEtzNxL4XrN7uK9tosbESbJFfVs",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "97FCbGhuZRr8tkAH1YK5A5rLKJXzniRA6oQWizRrETCH",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "52DmDqSRnvB359sQWmiHL7dmszjB6ikBMNjAL8ypump",
+     "status": "live",
+     "programs": 4,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "Ge87EtsjwRQbHaqQmKRno69RFTwh9bfSsm99XNxTpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+     "status": "live",
+     "programs": 8,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+     "status": "live",
+     "programs": 7,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "7cPg9yKqdpVQ2dNrcGDivuofcbu9iN8UXGHfvcpzwYqk",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "9PjVeywZNMR8prDYZy29eDxeQdEcsP52dwXyKi6LEZMc",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "5YMkXAYccHSGnHn9nob9xEvv6Pvka9DZWH7nTbotTu9E",
+     "status": "live",
+     "programs": 3,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AEtWwKRUfvgyMVDWLvNYgeTiVAC1YfRujmyssrG6pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+     "status": "live",
+     "programs": 5,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "7Er1ixGLadDqxENnVLPQjmS53SDH17GBuQnLUY3kpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "7gMi7ypUFGjyEcydydprhKpMoP89xHxbQGMcoZfapump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "BCdwQBAn8dYB5YjTsoB6TdHAWokxv28k2oZUodERpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5Bca3oUBDCawrf5WCShW25d2jLJ6hVLXXTn9kpLspump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH",
+     "status": "live",
+     "programs": 3,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5tCju6YNxHq5zrA6tGndr6F7TK42mpUFmeE31cSFpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "a3W4qutoEJA4232T2gwZUfgYJTetr96pU4SJMwppump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    }
+   ]
+  },
+  {
+   "cohort": "listed",
+   "floor": 10000,
+   "mints": 100,
+   "baseline": 23,
+   "none": 77,
+   "depth": [
+    19,
+    4,
+    0
+   ],
+   "incomplete": 42,
+   "lead": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "leadName": "PumpSwap AMM",
+   "singleLost": 14,
+   "singleLive": 9,
+   "pair": {
+    "ids": [
+     "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C"
+    ],
+    "lost": 17
+   },
+   "programs": [
+    {
+     "id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+     "name": "PumpSwap AMM",
+     "mints": 16,
+     "sole": 14
+    },
+    {
+     "id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+     "name": "Raydium CPMM",
+     "mints": 4,
+     "sole": 3
+    },
+    {
+     "id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+     "name": "Meteora DLMM",
+     "mints": 3,
+     "sole": 0
+    },
+    {
+     "id": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8",
+     "name": "Raydium AMM v4",
+     "mints": 2,
+     "sole": 1
+    },
+    {
+     "id": "Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB",
+     "name": "Meteora DAMM v1",
+     "mints": 1,
+     "sole": 0
+    },
+    {
+     "id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+     "name": "Meteora DAMM v2",
+     "mints": 1,
+     "sole": 1
+    }
+   ],
+   "rows": [
+    {
+     "mint": "AT13ipG8K4HDyEJm3H1ZVQV2Bw8sihewoLQReSMsYo3o",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "HcfnJxLov6tY8i1dq9uYRRZKCvxADPpovcfkyXzdpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "Bm3dgkZrjH7eaz1GBH1R2ZHkp7nZUoPNJhjekoxepump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "roNinuSrZUqNcsqVT4tkRdBR5nswruJxQEN3MqSqWYy",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6UtY9iTZMQQ5QZVrbzFnNaJntV7oySm9k97mvwnuZcxr",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "dTzEP9JU2NRDPuWtM32gaVKip2fTHBqjheU1APBpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9UNqoPEXXxEnEphmyYsZYdL5dnmAUtdiKRUchpnUF5Ph",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8Jx8AAHj86wbQgUTjGuj6GTTL5Ps3cqxKRTvpaJApump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5wsjHxT5nW5jQuVupXUNnYszF3WoWCfGGk9LMcsCJzY8",
+     "status": "live",
+     "programs": 2,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "3psH1Mj1f7yUfaD5gh6Zj7epE8hhrMkMETgv5TshQA4o",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "CSocnzcRpgSCr1naKcNTieWZUxb6rABe45j844m7pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "9AvytnUKsLxPxFHFqS6VLxaxt5p6BhYNr53SD2Chpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "69kdRLyP5DTRkpHraaSZAQbWmAwzF9guKjZfzMXzcbAs",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "DY9eMcfexuwBzwYVBGodT941AhK8e1ABcBifHvKjpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "ch7rTovcUK7C1zNFM7F93kXU2CByYUsJT4pwYx7pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "H8xQ6poBjB9DTPMDTKWzWPrnxu4bDEhybxiouF8Ppump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5SVG3T9CNQsm2kEwzbRq6hASqh1oGfjqTtLXYUibpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Dx68jydZnXJkp6Xngku8FbjFFovp9tZmXT66jrLXpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "83iBDw3ZpxqJ3pEzrbttr9fGA57tttehDAxoFyR1moon",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7gKKy2p1SaMkRFPX7caF96YpfuMMpDj82ZpjaffuvaU5",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "CTPoyCwkjMvoJwU4xvZZqoD8tiYk6yDchySiN5gGpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "HmCxqpgxaQng3A73F7vLgJjc9sr6ACFt8CEJwWY2hMGR",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "a3W4qutoEJA4232T2gwZUfgYJTetr96pU4SJMwppump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "69G8CpUVZAxbPMiEBrfCCCH445NwFxH6PzVL693Xpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "utLyQQCPvjuCc6zeaXdsFeEC3JNdxKS3vxaZWoGdoge",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9yZ5Ru8pbmJZ6Q2DKLCGXkaLNwkm83cnJ4QCw4PFpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Cz7LGKdZPpAxonXx23ZYPW3RtDQvjcf17ZDCZEzFpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9qriMjPPAJTMCtfQnz7Mo9BsV2jAWTr2ff7yc3JWpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "7k35PSHkzijfRN6FyCFJFCYpi2nNisnQFFCgtTj8hjXY",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "EsSzJa8xsyehSvVsNUy6t1KxMXgZYYaJKBAqyJxT3bid",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6yjNqPzTSanBWSa6dxVEgTjePXBrZ2FoHLDQwYwEsyM6",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "BreuhVohXX5fv6q41uyb3sojtAuGoGaiAhKBMtcrpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9gyfbPVwwZx4y1hotNSLcqXCQNpNqqz6ZRvo8yTLpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "J3mfHoQb27xHL1xUYsoPfU1vZHbzCeK7fZYvsWeYdoge",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AZsHEMXd36Bj1EMNXhowJajpUXzrKcK57wW4ZGXVa7yR",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "6ogzHhzdrQr9Pgv6hZ2MNze7UrzBMAFyBBWUYp1Fhitx",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "8Ki8DpuWNxu9VsS3kQbarsCWMcFGWkzzA8pUPto9zBd5",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6D7NaB2xsLd7cauWu1wKk6KBsJohJmP2qZH9GEfVi5Ui",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Dx2bQe2UPv4k3BmcW8G2KhaL5oKsxduM5XxLSV3Sbonk",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "Bo9jh3wsmcC2AjakLWzNmKJ3SgtZmXEcSaW7L2FAvUsU",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "C2omVhcvt3DDY77S2KZzawFJQeETZofgZ4eNWWkXpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "5tCju6YNxHq5zrA6tGndr6F7TK42mpUFmeE31cSFpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": false,
+     "affected": true
+    },
+    {
+     "mint": "x95HN3DWvbfCBtTjGm587z8suK3ec6cwQwgZNLbWKyp",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "9JK2U7aEkp3tWaFNuaJowWRgNys5DVaKGxWk73VT5ray",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AzeNfRi7DX5HndH7dUgCxMD5sQPV7FPFH1cwDkoqpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "BULLENxRbvuwjo4DLBKBbh23cNQ4ZbpDeQKuoVXL7exN",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GKpETcy8wYHPCB228rvNrqdDR23yyn7Yux6B2rdQRYKw",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8t5C4AWDg4CroMChxdo7rG2e8nJM31QG2GG7Czx9X7x2",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "H74CYmXgMkYHYuSRsZt6RJb4NYp2u72Vw8BS5huApump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "3srdiFxca22oK1g7qdbGGe9qXy4aS9QGVdTETCBFpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump",
+     "status": "live",
+     "programs": 2,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "GkyPYa7NnCFbduLknCfBfP7p8564X1VZhwZYJ6CZpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "AVLhahDcDQ4m4vHM4ug63oh7xc8Jtk49Dm5hoe9Sazqr",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "E4Ap4icMLwKot8rkkTbq5JkS5kZxt5XCE3yfxbzYBjHx",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "AUdUEc98MGfEHJiJfCgMaW8gKdcfNDio8BFzGKBwjztC",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "svy5ErijNYy9hEVzxknCdwWdZ3NeXJTdpb9Ndnso17f",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "AujTJJ7aMS8LDo3bFzoyXDwT3jBALUbu4VZhzZdTZLmG",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6mJoQqcPEjiQ1hFya9oH6NBCQLhvS3mwVQWV9EcTHg9u",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7ypCq2CJ4fnbtS3z2B1W1UT2he5E3u7Md6Gy1ri7uGrQ",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "2JcXacFwt9mVAwBQ5nZkYwCyXQkRcdsYrDXn6hj22SbP",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "H9pPKejchJ9LCWpb1P8p4BmrjzCFARUmA7XtJK4pVhCZ",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "AFbJW5rdaGidnF6o8ZqTtkDBpq3fotSBdJN8fGRN3VRS",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "H2c31USxu35MDkBrGph8pUDUnmzo2e4Rf4hnvL2Upump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "2pASaZVMQCusTpUc6MdfFBXSML9yKeJQZGLf8L8RyYwQ",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "85cQsFgbi8mBZxiPppbpPXuV7j1hA8tBwhjF4gKW6mHg",
+     "status": "live",
+     "programs": 1,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "33jENUQnjoitkMFpvNJcSHyLAHFWJuHwT6E3E8CNpump",
+     "status": "lost",
+     "programs": 1,
+     "incomplete": true,
+     "affected": true
+    },
+    {
+     "mint": "C4j7kPx9PqDnfvxe2uycJQRTAeyGwmU4DyGf21Xgpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8wxkvAfEns76yBzu4MnbV7VnXWjg3iDPA9uwAQ6cpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "F2k82EcxLtzekq1bfoGVdgp6EXZ5dLT1jE7g3LvQpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "6AUURRdHb9TrfPHv9AMofa8NEVoZDXcsbWKcUBpFSRXs",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8opvqaWysX1oYbXuTL8PHaoaTiXD69VFYAX4smPebonk",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DitHyRMQiSDhn5cnKMJV2CDDt6sVct96YrECiM49pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "GWTP6M5bxhaJ1k2Kxvf8hhYaHE6jZMhh4cKzFuCpnc83",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "8doS8nzmgVZEaACxALkbK5fZtw4UuoRp4Yt8NEaXfDMb",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "A13oRB9FFaiUjfi6LdCg6p9ka1u8SfGkUFs4SKvPpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "9dLuVbJMd4ZpTpFgmaFHAGSsFwVjtcnzFWaLAA1expHg",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EGedTSu2zdFNT1k7phURksCpcwHNyxepLzSMYGApump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "9fJAWKQpkY93hfuZxrHfh5wEh2AV9vjkWNQfzfbziHd2",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "DD3AC2Cmr5rXzJ6ErRHeryx3ASLVMhSBALiUqeKcpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "BpdHpqznEgYPXZNrJVRZvBhdWoafYLVVuLxTQo34pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7d1vpt5eri79nETcL74Punhp3mGkeBgUkMdPWep6pump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7XJiwLDrjzxDYdZipnJXzpr1iDTmK55XixSFAa7JgNEL",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "Cjrrc595e9R47EZ3gkbUmL6ZZpLSxiXg16v2Y3Aapump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "7b36cKRYFZsMp3vLByVwfVQxW2ndcYth5rhPnyypump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "5ToDNkiBAK6k697RRyngTburU7yZNFZFx7jzsD1Uc7pK",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "HzQQyPcBZgqiarw9R8jYDqb89xLUsyHAwezk8CvEpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "2fUFhZyd47Mapv9wcfXh5gnQwFXtqcYu9xAN4THBpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "79hQSeQtMsVLFH8vCT8LysFnJDqiwSxQyTA7cMVgyaHB",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "39HqgQ18g9R33sUfKq1TjX4sbKrgTb4YntnBCFhURJvy",
+     "status": "live",
+     "programs": 1,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "EsP4kJfKUDLfX274WoBSiiEy74Sh4tZKUCDjfULHpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "3qZ4Abv6WJRPdqSh2i7NgtafjpzcXoEb37Z2zwwwpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "3bHzNdUb9Ko2EZyYvg2okPHQt1tJP8CFLZfkKrvBNtAc",
+     "status": "none",
+     "programs": 0,
+     "incomplete": false,
+     "affected": false
+    },
+    {
+     "mint": "GHichsGq8aPnqJyz6Jp1ASTK4PNLpB5KrD6XrfDjpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    },
+    {
+     "mint": "GnM6XZ7DN9KSPW2ZVMNqCggsxjnxHMGb2t4kiWrUpump",
+     "status": "none",
+     "programs": 0,
+     "incomplete": true,
+     "affected": false
+    }
+   ]
+  }
+ ]
+}
