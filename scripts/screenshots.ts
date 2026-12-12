@@ -1,10 +1,13 @@
 // Captures the README screenshots and the share card from a running build (npm run preview).
 //   npm run screenshots -- [baseUrl] [outDir]
+// The page defaults to Live data; the README shots pin the frozen snapshot unless baseUrl names one.
 // Uses the locally installed Google Chrome (CHROME env var overrides the path).
 import { chromium } from 'playwright-core';
 import { writeFileSync } from 'node:fs';
 
-const base = process.argv[2] || 'http://127.0.0.1:4391/';
+const baseURL = new URL(process.argv[2] || 'http://127.0.0.1:4391/');
+if (!baseURL.searchParams.has('snapshot')) baseURL.searchParams.set('snapshot', '2026-12-12-19h-071cc0aa');
+const base = baseURL.href;
 const out = process.argv[3] || process.cwd() + '/docs/';
 const browser = await chromium.launch({
   executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true,

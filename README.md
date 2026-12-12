@@ -2,7 +2,16 @@
 
 **Switch off one Solana DEX. Watch the long tail go dark.**
 
-**Live:** https://kongou2002.github.io/blackout/ · Data by CoinGecko API
+**Site:** https://blackout.channguyen.io.vn · https://kongou2002.github.io/blackout/ · Data by CoinGecko API
+
+**What is live.** The site opens in *Live* mode: it loads the latest snapshot from `blackoutd`, a Go service on our VPS
+(`https://api.channguyen.io.vn/blackout/latest.json`), and shows its age ("updated 23 min ago"). `blackoutd` re-runs the
+collector on a schedule that fits the CoinGecko key's monthly credit: a full refresh (new cohorts, pools, on-chain owner
+checks, candles) every 24 h and a light refresh (fresh hourly candles for the active pools) every 6 h. The frozen
+2026-12-12 snapshot behind the findings below and the demo video stays selectable in the *Data* picker
+(`?snapshot=2026-12-12-19h-071cc0aa`) and is bundled with the site, which falls back to it, with a notice, whenever the
+API is unreachable. Status at this commit: `blackoutd` is built and tested and a light refresh has run against the live
+API from the build machine; its VPS deployment follows `deploy/README.md`.
 
 Blackout is an interactive data story for the Long Tail hackathon (Analytics, Data & Media track). It freezes three named
 Solana token cohorts, maps every token to the DEX *programs* it actually traded on during 24 completed hours, verifies who
@@ -41,8 +50,9 @@ forecast of an outage. Mints marked † in the matrix have incomplete discovery 
 - **Site:** static Vite + TypeScript (`strict`), no framework: `index.html`, `style.css`, `src/main.ts` (story, URL state,
   share card), `src/model.ts` (the pure analysis), `src/types.ts` (dataset types, mirroring the Go structs).
 - **Backend:** one Go module in `backend/` (Go 1.27, stdlib + `gagliardetto/solana-go` for the PDA check and
-  `golang.org/x/text/collate` for JS-compatible name ordering): `cmd/refresh` (the collector, server-side only) and
-  `cmd/smoke` (dataset checks). There is no server: the collector writes a JSON snapshot and the site is static.
+  `golang.org/x/text/collate` for JS-compatible name ordering): `cmd/refresh` (the collector, server-side only),
+  `cmd/smoke` (dataset checks) and `cmd/blackoutd` (the live service: scheduled refreshes, snapshot store, HTTP API).
+  The site is static; the only server is `blackoutd`, which holds the CoinGecko key.
 
 ## Run it
 
@@ -50,18 +60,46 @@ Requirements: Node 20+ and Go 1.27+.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173 – uses the frozen dataset in public/data/
+npm run dev        # http://localhost:5173 – Live mode (falls back to the frozen dataset in public/data/)
 npm run build      # tsc --noEmit + static site in dist/ (Vite base './', deploy dist/ to GitHub Pages as is)
 npm run preview    # serve dist/ locally
 npm test           # TS typecheck + model golden, Go vet + tests (incl. JS/Go parity), dataset smoke test
 npm test -- --live # same, plus read-only on-chain owner re-verification (getAccountInfo)
 ```
 
-`make test`, `make build`, `make build-linux` (static `linux/amd64` binaries in `backend/bin/`), `make parity` and
-`make smoke-live` do the same through the Makefile.
+`make test`, `make build`, `make build-linux` (static `linux/amd64` binaries in `backend/bin/`, including
+`blackoutd-linux-amd64`), `make parity` and `make smoke-live` do the same through the Makefile. `make serve` runs
+`blackoutd` locally (serve only) for `npm run dev`; build with `VITE_BLACKOUT_API=http://127.0.0.1:4180/blackout` to
+point the site at it.
 
-The site is fully static. It never calls CoinGecko and never sees an API key; it loads `public/data/latest.json` and
-the snapshot it points to. URL state: `?snapshot=<id>&cohort=fresh|trending|listed&floor=100|1000|10000&off=<program ids, comma separated>|none`.
+The site never calls CoinGecko and never sees an API key. `?snapshot=live` (the default) loads the API's
+`latest.json` and the snapshot it names; `?snapshot=<id>` loads that snapshot from the site bundle (the frozen one) or
+the API archive. Shared links pin the snapshot id. URL state:
+`?snapshot=live|<id>&cohort=fresh|trending|listed&floor=100|1000|10000&off=<program ids, comma separated>|none`.
+
+### The live service (`blackoutd`)
+
+`backend/cmd/blackoutd` serves `GET /blackout/latest.json`, `/blackout/snapshots/<id>.json` (gzip, ETag, immutable
+caching, CORS for the two site origins) and `/blackout/healthz`, and refreshes the store on a schedule:
+
+- **Budget.** It reads the key's plan from CoinGecko `GET /key` and picks the freshest cadence whose projected calls stay
+  under half of `monthly_call_credit` (`BLACKOUT_BUDGET_FRACTION`). On 2026-12-12 the key had 500,000 calls/month:
+  a full run costs ~3,600 calls and a light run ~1,016, so the plan is full every 24 h + light every 6 h, ~200,000
+  calls/month (40% of the credit). Hourly light refreshes (~810,000/month) do not fit. Cadences are configurable
+  (`BLACKOUT_FULL_EVERY`, `BLACKOUT_LIGHT_EVERY`: `auto`, a duration, or `off`); every run logs the calls it used and
+  Blackout's month-to-date total, and a run that would exceed the share is skipped.
+- **Light refresh** (`refresh -light <snapshot>` / `blackoutd -once light`): moves the 24-hour window to the last
+  completed hour and re-reads hourly candles for the base snapshot's pools with at least $100 in its window; cohorts,
+  pools and owners stay as verified in the base, quieter pools carry their candles (`carried: true`), and the snapshot
+  records `refresh: {kind: "light", base, …}`. No RPC calls.
+- **Store.** Snapshots are validated (schema 2, mainnet genesis, 24-hour window, id = content hash) and published
+  atomically (temp file, fsync, rename, then `latest.json`, then an in-memory swap). A failed or invalid run keeps the
+  previous latest; with nothing collected yet `latest.json` serves the frozen snapshot. The newest 28 collected
+  snapshots and the frozen one are kept.
+- **RPC.** Full runs read Solana from `SOLANA_RPC_URL` after a genesis-hash preflight (so a blocked RPC costs no
+  CoinGecko calls).
+
+Deployment (systemd unit, env template, Caddy snippet, runbook): `deploy/`.
 
 ### Rebuild the dataset
 
@@ -152,15 +190,23 @@ Capture again with `npm run build && npm run preview -- --port 4391 --host 127.0
 - `index.html`, `style.css`, `src/main.ts` – the story (no framework)
 - `src/model.ts` – the pure analysis (activity rule, switch, depth); `src/types.ts` – the dataset types
 - `backend/cmd/refresh` – the collector (CoinGecko + Solana RPC), server-side only
+- `backend/cmd/blackoutd` – the live service; `deploy/` – its systemd unit, env template, Caddy snippet and runbook
 - `backend/cmd/smoke` – dataset checks (`docs/smoke-output.txt` is a `--live` run, captured before the port)
-- `backend/internal/` – `collector`, `model` (Go port of the analysis), `jsjson` (JSON with JavaScript semantics)
+- `backend/internal/` – `collector` (full and light runs), `store` (validated, atomic snapshot store), `service` (HTTP
+  API, scheduler, CoinGecko budget), `model` (Go port of the analysis), `jsjson` (JSON with JavaScript semantics)
 - `backend/testdata/` – parity recordings and golden outputs; `test/` – TS model tests
-- `public/data/` – the frozen dataset
+- `src/live.ts` – where the page's snapshot comes from (live API, bundle, archive) and the fallbacks
+- `public/data/` – the frozen dataset (bundled with the site)
 - `docs/` – screenshots, `demo.md` (video script), `SUBMISSION.md`
 
 ## Limitations
 
 - Bounded sample: CoinGecko top pools (up to three pages), so unindexed venues, order books and aggregator routes are outside it.
-- One 24-hour window; outcomes move with the market. The dataset is frozen so every shared link is reproducible.
+- One 24-hour window per snapshot; outcomes move with the market. Shared links pin a snapshot id; the frozen snapshot
+  is permanent, live snapshots are kept while they are among the newest 28 (about a week), after which a link falls
+  back to the live data with a notice.
+- Light refreshes keep the base's cohorts. The fresh-launch cohort (pools created 24–72 h before the full run) ages
+  until the next full run, and much of its volume is the launch hour, the first to leave the window: one hour after the
+  frozen snapshot, its $1,000-floor baseline fell from 40 mints to 8.
 - The switch removes a program's pools; it does not model upstream dependencies (oracles, RPC, routers) or liquidity migration.
 - No LLM is used. All copy on the page is computed deterministically from the dataset.

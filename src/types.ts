@@ -10,11 +10,22 @@ export interface Snapshot {
   calls: { coingecko: number; rpc: number };
   deepenedAt?: string;
   deepenedFrom?: string;
+  /** Present on light refreshes (blackoutd): hourly candles re-read for the base snapshot's active pools. */
+  refresh?: LightRefresh;
   discovery: string;
   cohorts: Cohort[];
   tokens: Record<string, Token>;
   pools: Record<string, Pool>;
   programs: Program[];
+}
+
+export interface LightRefresh {
+  kind: 'light';
+  base: string;
+  baseCapturedAt: string;
+  minUsd: number;
+  refreshedPools: number;
+  carriedPools: number;
 }
 
 export interface Cohort {
@@ -76,6 +87,8 @@ export interface Pool {
   curveComplete?: boolean;
   dexName?: string;
   candles?: Candle[];
+  /** Light refresh: candles carried from the base snapshot (below the re-read floor there). */
+  carried?: boolean;
   skipped?: string;
   error?: string;
 }

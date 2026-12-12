@@ -1,7 +1,8 @@
 import '../style.css';
 import { analyze, bestPair, cohortOf, defaultFloor, exclusion, floors, leadProgram, programName, tradedHours, volume } from './model';
 import type { Result, Status } from './model';
-import { isLatest, isSnapshot } from './types';
+import { ageText, FROZEN_ID, ID_PATTERN, load } from './live';
+import type { Loaded } from './live';
 import type { Snapshot } from './types';
 
 function $<T extends HTMLElement = HTMLElement>(id: string): T {
@@ -18,12 +19,14 @@ const day = (seconds: number): string => new Date(seconds * 1000).toLocaleDateSt
 const short = (text: string): string => text.slice(0, 4) + '…' + text.slice(-4);
 const explorer = (address: string): string => 'https://explorer.solana.com/address/' + encodeURIComponent(address);
 const base = import.meta.env.BASE_URL + 'data/';
+// The live service (backend/cmd/blackoutd). Override at build time with VITE_BLACKOUT_API.
+const api = ((import.meta.env.VITE_BLACKOUT_API as string | undefined) ?? 'https://api.channguyen.io.vn/blackout').replace(/\/?$/, '/');
 const statusText: Record<Status, string> = { lost: 'Goes dark', live: 'Stays lit', none: 'No baseline' };
 const filters = { all: 'All mints', lost: 'Goes dark', live: 'Stays lit', none: 'No baseline', incomplete: 'Incomplete discovery (†)' };
 type Filter = keyof typeof filters;
 const DEPTH = ['#b8321f', '#c77d0a', '#2078a8'];
 const statusOrder: Record<Status, number> = { lost: 0, live: 1, none: 2 };
-let data: Snapshot, id: string, cohortId: string, floor: number, off: string[] = [], result: Result, show: Filter = 'all';
+let data: Snapshot, id: string, source: Loaded, cohortId: string, floor: number, off: string[] = [], result: Result, show: Filter = 'all';
 
 async function json(url: string): Promise<unknown> {
   const response = await fetch(url);
@@ -33,16 +36,9 @@ async function json(url: string): Promise<unknown> {
 
 async function start(): Promise<void> {
   const query = new URLSearchParams(location.search);
-  const version = query.get('snapshot');
-  if (version && /^\d{4}-\d{2}-\d{2}-\d{2}h-[a-f0-9]{8}$/.test(version)) id = version;
-  else {
-    const latest = await json(base + 'latest.json');
-    if (!isLatest(latest)) throw new Error('Snapshot unavailable');
-    id = latest.id;
-  }
-  const loaded = await json(base + id + '.json');
-  if (!isSnapshot(loaded)) throw new Error('Unsupported snapshot');
-  data = loaded;
+  source = await load(query.get('snapshot'), { fetchJSON: json, bundled: base, api });
+  data = source.data;
+  id = source.id;
   cohortId = cohortOf(data, query.get('cohort')).id;
   floor = floors.includes(Number(query.get('floor'))) ? Number(query.get('floor')) : defaultFloor;
   const requested = query.get('off');
@@ -50,24 +46,48 @@ async function start(): Promise<void> {
     ? requested.split(',').filter(p => data.programs.some(program => program.id === p))
     : [leadProgram(data, cohortId, floor)].filter((p): p is string => Boolean(p));
   const total = Object.keys(data.tokens).length;
-  $('stamp').textContent = 'FROZEN ' + day(data.end).toUpperCase();
-  $('lede').textContent = 'We froze ' + num(total) + ' Solana tokens in ' + data.cohorts.length + ' named cohorts, found where each one actually traded during 24 completed hours, and read every pool account on Solana mainnet to learn which program really runs it. Then we pulled the plug, one program at a time.';
+  $('stamp').textContent = (id === FROZEN_ID ? 'FROZEN ' : source.mode === 'live' ? 'LIVE · ' : 'SNAPSHOT ') + day(data.end).toUpperCase();
+  renderSource();
+  setInterval(renderAge, 60000);
+  $('lede').textContent = (id === FROZEN_ID ? 'We froze ' : 'We sampled ') + num(total) + ' Solana tokens in ' + data.cohorts.length + ' named cohorts, found where each one actually traded during 24 completed hours, and read every pool account on Solana mainnet to learn which program really runs it. Then we pulled the plug, one program at a time.';
   $('window').textContent = utc(data.start) + ' → ' + utc(data.end).slice(11) + ' UTC';
   $('selection').innerHTML = data.cohorts.map(c => '<p><strong>' + escape(c.title) + ' (' + c.mints.length + ' mints).</strong> ' + escape(c.selection) + '</p>').join('') +
     '<p>Rows are mint addresses; identical symbols can be different tokens.</p>';
   $('provenance').textContent = 'Snapshot ' + id + ' · captured ' + data.capturedAt.replace('T', ' ').slice(0, 16) + ' UTC · ' +
     num(data.calls.coingecko) + ' CoinGecko API calls · ' + num(data.calls.rpc) + ' Solana RPC calls · ' + num(Object.keys(data.pools).length) +
-    ' pools · ' + data.programs.length + ' verified owner programs · Solana genesis ' + short(data.genesis) + '. Rebuild with npm run refresh.';
-  $<HTMLAnchorElement>('raw').href = base + id + '.json';
+    ' pools · ' + data.programs.length + ' verified owner programs · Solana genesis ' + short(data.genesis) + '.' +
+    (data.refresh ? ' Light refresh of ' + data.refresh.base + ' (captured ' + data.refresh.baseCapturedAt.replace('T', ' ').slice(0, 16) +
+      ' UTC): hourly candles re-read for the ' + num(data.refresh.refreshedPools) + ' pools with at least ' + dollars(data.refresh.minUsd) +
+      ' in the base window; cohorts, pools and owners as in the base; ' + num(data.refresh.carriedPools) + ' quieter pools carry their base candles.' : '') +
+    (id === FROZEN_ID ? ' Rebuild with npm run refresh.' : '');
+  $<HTMLAnchorElement>('raw').href = source.url;
+  $('raw').textContent = 'Download ' + (id === FROZEN_ID ? 'the frozen' : 'this') + ' dataset (JSON)';
   $('raw').hidden = false;
   $<HTMLButtonElement>('share').disabled = false;
   $('filter').innerHTML = Object.entries(filters).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('');
   render();
 }
 
-function shareURL(): string {
+// The data source bar: Live or a pinned snapshot, the age of the data, and any fallback notice.
+function renderSource(): void {
+  const options: [string, string][] = [['live', 'Live (refreshed by the API)'], [FROZEN_ID, 'Frozen · Dec 12, 2026 (video and README)']];
+  const selected = source.mode === 'live' ? 'live' : id;
+  if (!options.some(([value]) => value === selected)) options.push([id, 'Snapshot ' + id]);
+  $('snapshot-pick').innerHTML = options.map(([value, label]) => '<option value="' + escape(value) + '"' + (value === selected ? ' selected' : '') + '>' + escape(label) + '</option>').join('');
+  $('notice').textContent = source.notice ?? '';
+  $('notice').hidden = !source.notice;
+  renderAge();
+}
+function renderAge(): void {
+  const captured = data.capturedAt.replace('T', ' ').slice(0, 16) + ' UTC';
+  $('age').textContent = source.mode === 'live' ? 'updated ' + ageText(data.capturedAt, Date.now()) + (data.refresh ? ' · light refresh' : '') : 'captured ' + captured;
+  $('age').title = 'Captured ' + captured + ' · window ' + utc(data.start) + ' → ' + utc(data.end).slice(11) + ' UTC';
+}
+
+// Shared links pin the snapshot id (reproducible); the address bar keeps ?snapshot=live so a reload follows the API.
+function shareURL(pin = true): string {
   const url = new URL(location.href);
-  url.search = new URLSearchParams({ snapshot: id, cohort: cohortId, floor: String(floor), off: off.length ? off.join(',') : 'none' }).toString();
+  url.search = new URLSearchParams({ snapshot: pin || source.mode !== 'live' ? id : 'live', cohort: cohortId, floor: String(floor), off: off.length ? off.join(',') : 'none' }).toString();
   url.hash = '';
   return url.href;
 }
@@ -84,7 +104,7 @@ function headline(): string {
 }
 
 function render(): void {
-  history.replaceState(null, '', shareURL() + location.hash);
+  history.replaceState(null, '', shareURL(false) + location.hash);
   result = analyze(data, cohortId, floor, off);
   const cohort = result.cohort;
   $('cohorts').innerHTML = data.cohorts.map(c => '<button type="button" data-cohort="' + c.id + '" aria-pressed="' + (c.id === cohortId) + '">' +
@@ -329,6 +349,13 @@ $('findings').addEventListener('click', event => {
   cohortId = c; off = p.split(',');
   render();
   $('switch').scrollIntoView({ behavior: 'smooth' });
+});
+$('snapshot-pick').addEventListener('change', event => {
+  const value = (event.target as HTMLSelectElement).value;
+  if (value !== 'live' && !ID_PATTERN.test(value)) return;
+  const url = new URL(location.href);
+  url.search = new URLSearchParams({ snapshot: value, cohort: cohortId, floor: String(floor) }).toString();
+  location.assign(url.href);
 });
 $('filter').addEventListener('change', event => { show = (event.target as HTMLSelectElement).value as Filter; renderTable(); });
 $('table').addEventListener('click', event => {

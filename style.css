@@ -47,6 +47,10 @@ h2 { font-size: clamp(32px, 3.6vw, 50px); line-height: 1.02; letter-spacing: -.0
 .hero { background: var(--night); color: #f5f2ea; padding-block: 44px 28px; }
 .lede { max-width: 860px; font: 20px/1.5 var(--serif); color: #d7d3c8; margin: 20px 0 14px; }
 .byline { font: 12px var(--mono); color: var(--night-muted); margin: 0; }
+.data-source { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; font: 12px var(--mono); color: var(--night-muted); }
+.data-source select { background: var(--night-2); color: #f5f2ea; border: 1px solid var(--night-line); border-radius: 4px; padding: 3px 6px; margin-left: 6px; font: 12px var(--mono); }
+.data-source .age { color: var(--lit); }
+.data-source .notice { color: var(--dark); }
 
 .board { background: var(--night); color: #f1eee6; padding-bottom: 64px; scroll-margin-top: 56px; }
 .board-grid { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 28px; align-items: start; border-top: 1px solid var(--night-line); padding-top: 26px; }

@@ -6,7 +6,7 @@
     "build": "tsc --noEmit -p tsconfig.json && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
-    "test:web": "npm run typecheck && esbuild test/model.test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/blackout-tests/model.test.mjs && node --test node_modules/.cache/blackout-tests/",
+    "test:web": "npm run typecheck && esbuild test/model.test.ts test/live.test.ts --bundle --platform=node --format=esm --log-level=warning --outdir=node_modules/.cache/blackout-tests --out-extension:.js=.mjs && node --test node_modules/.cache/blackout-tests/",
     "test:go": "go -C backend vet ./... && go -C backend test ./...",
     "test": "npm run test:web && npm run test:go && go -C backend run ./cmd/smoke -root ..",
     "refresh": "go -C backend build -o bin/refresh ./cmd/refresh && backend/bin/refresh",
