@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  :root { --night: #0f1014; --paper: #f5f2ea; --lit: #f4b942; --dark: #ff6b4a; --muted: #a19f97;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+  html, body { margin: 0; height: 100%; background: var(--night); color: var(--paper); font-family: var(--sans); overflow: hidden; }
+  .card { position: absolute; inset: 0; display: none; }
+  .card.on { display: flex; }
+  #end { flex-direction: column; justify-content: center; align-items: center; gap: 28px; }
+  #end > * { opacity: 0; transform: translateY(10px); transition: all .7s cubic-bezier(.2,.8,.2,1); }
+  #end.go > * { opacity: 1; transform: none; }
+  #end.go > :nth-child(2) { transition-delay: .12s; } #end.go > :nth-child(3) { transition-delay: .24s; }
+  #end.go > :nth-child(4) { transition-delay: .36s; } #end.go > :nth-child(5) { transition-delay: .48s; }
+  .wm { font: 800 34px var(--mono); letter-spacing: .18em; }
+  .wm span { color: #55555f; }
+  .claim { font: 600 66px/1.12 var(--serif); letter-spacing: -0.01em; text-align: center; }
+  .claim em { font-weight: 400; color: #c9c6bd; }
+  .tiles { display: flex; gap: 7px; margin: 4px 0; }
+  .tiles i { width: 30px; height: 30px; box-sizing: border-box; display: block; }
+  .tiles i.l { background: var(--lit); box-shadow: 0 0 12px rgba(244,185,66,.35); }
+  .tiles i.d { border: 2px solid var(--dark); background: #23232a; }
+  .url { font: 500 30px var(--mono); color: var(--paper); border: 1px solid #3a3a44; padding: 11px 20px; border-radius: 7px; }
+  .sub { font: 600 21px var(--mono); color: var(--muted); letter-spacing: .02em; }
+  .sub b { color: var(--lit); }
+</style>
+</head>
+<body>
+  <div id="end" class="card">
+    <div class="wm">BLACK<span>OUT</span></div>
+    <div class="claim">Switch off one Solana DEX.<br><em>Watch the long tail go dark.</em></div>
+    <div class="tiles"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i><i class="l"></i></div>
+    <div class="url">kongou2002.github.io/blackout</div>
+    <div class="sub"><b>Data by CoinGecko API</b> · pool owners verified on Solana mainnet</div>
+  </div>
+<script>
+  const show = (id) => { document.querySelectorAll('.card').forEach(c => c.classList.toggle('on', c.id === id)); };
+  window.card = {
+    blank() { show(''); },
+    end() { show('end'); const e = document.getElementById('end'); e.classList.remove('go'); setTimeout(() => e.classList.add('go'), 60); },
+  };
+</script>
+</body>
+</html>
