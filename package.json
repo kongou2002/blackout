@@ -1,0 +1,17 @@
+{
+  "name": "blackout",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "refresh": "node --env-file=.env scripts/refresh.mjs",
+    "test": "node scripts/smoke.mjs"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@solana/web3.js": "^1.99.0",
+    "vite": "^6.4.6"
+  }
+}

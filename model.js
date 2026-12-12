@@ -1,0 +1,75 @@
+// Pure analysis over a frozen snapshot (schema 2). Shared by the site and the smoke test.
+export const floors = [100, 1000, 10000];
+export const defaultFloor = 1000;
+
+// Sum of hourly USD volume over the completed 24-hour window.
+export function volume(pool) {
+  return (pool.candles ?? []).reduce((sum, row) => sum + row[1], 0);
+}
+export function tradedHours(pool) {
+  return (pool.candles ?? []).filter(row => row[1] > 0).length;
+}
+
+// Why a sampled pool does not count as a venue for this mint (null = it can count, subject to the floor).
+export function exclusion(pool, mint) {
+  if (pool.error) return pool.error;
+  if (!pool.links?.[mint]) return 'Mint not linked to pool account on chain';
+  return null;
+}
+
+export function cohortOf(snapshot, cohortId) {
+  return snapshot.cohorts.find(cohort => cohort.id === cohortId) ?? snapshot.cohorts[0];
+}
+
+// off: array of program ids switched off. Activity rule: a pool is an active venue for a mint when its owner
+// program is a verified executable, the mint is linked to the pool on chain, and its summed hourly USD volume
+// over the 24 completed hours is at least `floor`.
+export function analyze(snapshot, cohortId, floor, off = []) {
+  const cohort = cohortOf(snapshot, cohortId);
+  const offSet = new Set(off);
+  const programs = new Map(snapshot.programs.map(program => [program.id, { ...program, mints: 0, sole: 0 }]));
+  const rows = cohort.mints.map(mint => {
+    const token = snapshot.tokens[mint];
+    const groups = new Map();
+    const excluded = [...(token.excluded ?? [])];
+    for (const address of token.pools ?? []) {
+      const pool = snapshot.pools[address];
+      const reason = exclusion(pool, mint);
+      if (reason) { excluded.push({ address, reason }); continue; }
+      const usd = volume(pool);
+      if (usd < floor) continue;
+      const group = groups.get(pool.owner) ?? [];
+      group.push({ ...pool, usd });
+      groups.set(pool.owner, group);
+    }
+    for (const owner of groups.keys()) {
+      const program = programs.get(owner);
+      program.mints++;
+      if (groups.size === 1) program.sole++;
+    }
+    const remaining = [...groups.keys()].filter(owner => !offSet.has(owner)).length;
+    const status = groups.size === 0 ? 'none' : remaining === 0 ? 'lost' : 'live';
+    const incomplete = Boolean(token.error || token.truncated || excluded.length);
+    return { token, groups, excluded, status, incomplete, affected: [...groups.keys()].some(owner => offSet.has(owner)) };
+  });
+  const count = status => rows.filter(row => row.status === status).length;
+  const baseline = rows.length - count('none');
+  return {
+    cohort, rows, baseline,
+    programs: [...programs.values()].filter(p => p.mints > 0 || offSet.has(p.id))
+      .sort((a, b) => b.mints - a.mints || a.name.localeCompare(b.name) || a.id.localeCompare(b.id)),
+    lost: count('lost'), live: count('live'), none: count('none'),
+    depth: [1, 2, 3].map(n => rows.filter(row => n === 3 ? row.groups.size >= 3 : row.groups.size === n).length),
+    incomplete: rows.filter(row => row.incomplete).length,
+  };
+}
+
+// The single program whose removal darkens the most mints in this cohort at this floor.
+export function leadProgram(snapshot, cohortId, floor) {
+  const result = analyze(snapshot, cohortId, floor, []);
+  return [...result.programs].sort((a, b) => b.sole - a.sole || b.mints - a.mints)[0]?.id ?? null;
+}
+
+export function programName(snapshot, id) {
+  return snapshot.programs.find(program => program.id === id)?.name ?? id;
+}
