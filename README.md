@@ -2,6 +2,8 @@
 
 **Switch off one Solana DEX. Watch the long tail go dark.**
 
+**Live:** https://kongou2002.github.io/blackout/ · Data by CoinGecko API
+
 Blackout is an interactive data story for the Long Tail hackathon (Analytics, Data & Media track). It freezes three named
 Solana token cohorts, maps every token to the DEX *programs* it actually traded on during 24 completed hours, verifies who
 owns each pool on Solana mainnet, and lets a reader switch off one or more programs to see which tokens lose every

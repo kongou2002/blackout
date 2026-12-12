@@ -5,7 +5,7 @@
 **One-line pitch:** Switch off one Solana DEX program and watch the long tail go dark: an interactive, shareable data
 story over frozen token cohorts, with every pool's owner program verified on Solana mainnet.
 
-**Live app:** static build in `dist/` (GitHub Pages, Vite base `./`). **Repo:** this folder. **Video:** script in `docs/demo.md`.
+**Live app:** https://kongou2002.github.io/blackout/ · **Repo:** https://github.com/kongou2002/blackout · **Video:** script in `docs/demo.md`.
 
 ## What a reader learns
 
