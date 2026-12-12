@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Switch off one Solana DEX program and watch the long tail go dark. An interactive data story over a frozen, on-chain-verified token cohort. Data by CoinGecko API.">
+<meta property="og:title" content="Blackout: switch off a Solana DEX, watch the long tail go dark">
+<meta property="og:description" content="Which Solana tokens lose every observed active market when one DEX program goes dark? Frozen cohorts, on-chain-verified owners, data by CoinGecko API.">
+<meta name="theme-color" content="#0f1014">
+<title>Blackout: switch off a Solana DEX, watch the long tail go dark</title>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a href="./" class="brand">BLACK<span>OUT</span></a>
+    <nav aria-label="Sections"><a href="#switch">The switch</a><a href="#findings">Findings</a><a href="#matrix">Matrix</a><a href="#method">Method</a></nav>
+    <a class="credit" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <p class="kicker">DATA STORY · SOLANA MARKET STRUCTURE · <span id="stamp">FROZEN SNAPSHOT</span></p>
+      <h1 id="title">Switch off one Solana DEX.<br><em>Watch the long tail go dark.</em></h1>
+      <p class="lede" id="lede">Loading the frozen snapshot…</p>
+      <p class="byline">Blackout · Market data by CoinGecko API · Pool owners verified on Solana mainnet</p>
+    </div>
+  </section>
+
+  <section class="board" id="switch" aria-labelledby="switch-title">
+    <div class="wrap board-grid">
+      <div class="controls">
+        <h2 id="switch-title" class="sr-only">The switch</h2>
+        <fieldset>
+          <legend>1 · Cohort</legend>
+          <div id="cohorts" class="tabs"></div>
+          <p id="cohort-dek" class="hint"></p>
+        </fieldset>
+        <fieldset>
+          <legend>2 · Switch off programs</legend>
+          <div id="programs" class="switches"></div>
+          <p class="hint">Every pool owned by a switched-off program goes dark, whatever CoinGecko label it carries.</p>
+        </fieldset>
+        <fieldset>
+          <legend>3 · Activity floor per pool (24 completed hours)</legend>
+          <div id="floors" class="segments"></div>
+        </fieldset>
+      </div>
+      <article class="result" aria-labelledby="scenario">
+        <div class="result-top"><span>COUNTERFACTUAL · BOUNDED SAMPLE</span><span id="window"></span></div>
+        <p id="scenario" class="scenario"></p>
+        <div class="tally" aria-live="polite">
+          <strong id="lost-count">–</strong>
+          <span id="tally-text"></span>
+        </div>
+        <div id="tiles" class="tiles" role="img"></div>
+        <div class="result-bottom">
+          <div id="legend" class="legend"></div>
+          <button id="share" type="button" disabled>Share this result</button>
+        </div>
+        <p class="fineprint">Lit tile = a mint that keeps at least one observed active venue. Dark tile = every observed active venue sits on a switched-off program. Hollow = no pool reached the floor, so no baseline. This is not a claim that a token cannot be traded.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap findings" id="findings" aria-labelledby="findings-title">
+    <p class="kicker dark">WHAT WE FOUND</p>
+    <h2 id="findings-title">The long tail is one program deep</h2>
+    <div class="findings-grid">
+      <div class="prose" id="prose"></div>
+      <figure class="chart">
+        <figcaption><strong>How many independent programs does each mint trade on?</strong><span id="depth-sub"></span></figcaption>
+        <div id="depth"></div>
+        <div class="legend light" id="depth-legend"></div>
+        <p class="source">Source: CoinGecko onchain API (top pools, hourly OHLCV); owner programs from Solana mainnet account reads. Mints with no pool at the floor are excluded from the bars.</p>
+      </figure>
+    </div>
+    <div class="findings-grid two">
+      <figure class="chart">
+        <figcaption><strong>The single worst switch, by cohort</strong><span>Program whose removal darkens the most mints with a baseline</span></figcaption>
+        <div id="worst"></div>
+      </figure>
+      <figure class="chart">
+        <figcaption><strong>Brands are not programs</strong><span>CoinGecko DEX labels in the sample, grouped by the program that actually owns the pool account</span></figcaption>
+        <div id="brands"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap workspace" id="matrix" aria-labelledby="matrix-title">
+    <div class="section-head">
+      <div><p class="kicker dark" id="matrix-kicker">THE MATRIX</p><h2 id="matrix-title">Token × program</h2></div>
+      <label for="filter" class="filter">Show <select id="filter"></select></label>
+    </div>
+    <p id="matrix-summary" class="summary" aria-live="polite"></p>
+    <div id="table" tabindex="0" role="region" aria-label="Scrollable token by program matrix"></div>
+  </section>
+
+  <section class="wrap method" id="method" aria-labelledby="method-title">
+    <p class="kicker dark">SOURCES AND SCOPE</p>
+    <h2 id="method-title">How we counted</h2>
+    <div class="method-grid">
+      <div><h3>Cohorts</h3><div id="selection"></div></div>
+      <div><h3>Activity rule</h3><p>For each mint we take page one of CoinGecko’s top pools (up to 20). A pool is an <em>observed active venue</em> when the sum of its hourly USD volume over the 24 completed UTC hours shown above reaches the selected floor ($100, $1,000 or $10,000). Candles come from CoinGecko’s pool OHLCV endpoint with empty intervals included.</p></div>
+      <div><h3>On-chain verification</h3><p>Every pool address is read from Solana mainnet (finalized <code>getMultipleAccounts</code>, genesis hash checked). Its owner must be an executable program, and the mint must be linked on chain: either its 32 bytes appear in the pool account data, or, for Pump.fun bonding curves, the pool is the mint’s <code>bonding-curve</code> PDA. Pools that fail are excluded and listed.</p></div>
+      <div><h3>What this is not</h3><p>A bounded-sample counterfactual, not a forecast of an outage and not a statement that a token cannot be bought or sold. Pools outside CoinGecko’s top 20, unindexed venues, aggregators, order books and upstream dependencies are outside the sample. Mints marked † have incomplete discovery or excluded pools.</p></div>
+    </div>
+    <p id="provenance" class="provenance"></p>
+    <a id="raw" hidden download>Download the frozen dataset (JSON)</a>
+  </section>
+</main>
+<footer><div class="wrap"><span>BLACKOUT · an interactive Solana data story</span><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Data by CoinGecko API</a></div></footer>
+<dialog id="inspect" aria-labelledby="inspect-title"></dialog>
+<dialog id="sharing" aria-labelledby="sharing-title"></dialog>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
