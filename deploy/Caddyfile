@@ -1,0 +1,8 @@
+# Caddy: add this handle to the api.channguyen.io.vn site block (or use the whole block if the site is new).
+# blackoutd listens on loopback only and gzips its own responses (Caddy's encode leaves encoded responses alone).
+api.channguyen.io.vn {
+	handle /blackout/* {
+		header Strict-Transport-Security "max-age=31536000"
+		reverse_proxy 127.0.0.1:4180
+	}
+}

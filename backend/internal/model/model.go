@@ -42,11 +42,22 @@ type Snapshot struct {
 	Calls        Calls            `json:"calls"`
 	DeepenedAt   string           `json:"deepenedAt,omitempty"`
 	DeepenedFrom string           `json:"deepenedFrom,omitempty"`
+	Refresh      *LightRefresh    `json:"refresh,omitempty"`
 	Discovery    string           `json:"discovery"`
 	Cohorts      []Cohort         `json:"cohorts"`
 	Tokens       map[string]Token `json:"tokens"`
 	Pools        map[string]Pool  `json:"pools"`
 	Programs     []Program        `json:"programs"`
+}
+
+// LightRefresh marks a blackoutd light refresh: candles re-read for the base snapshot's active pools.
+type LightRefresh struct {
+	Kind           string  `json:"kind"`
+	Base           string  `json:"base"`
+	BaseCapturedAt string  `json:"baseCapturedAt"`
+	MinUSD         float64 `json:"minUsd"`
+	RefreshedPools int     `json:"refreshedPools"`
+	CarriedPools   int     `json:"carriedPools"`
 }
 
 type Calls struct {
@@ -114,6 +125,7 @@ type Pool struct {
 	CurveComplete *bool             `json:"curveComplete,omitempty"`
 	DexName       string            `json:"dexName,omitempty"`
 	Candles       []Candle          `json:"candles,omitempty"`
+	Carried       bool              `json:"carried,omitempty"`
 	Skipped       string            `json:"skipped,omitempty"`
 	Error         string            `json:"error,omitempty"`
 }

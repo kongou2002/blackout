@@ -4,6 +4,8 @@
 //	refresh public/data/X.json           keep the cohorts (same mints) of an earlier snapshot, re-collect the rest
 //	refresh --deepen public/data/X.json  keep everything, read deeper top-pool pages for mints whose first page
 //	                                     was full, verify and collect only the new pools
+//	refresh -light public/data/X.json    light refresh: re-read only the hourly candles of X's pools that had at
+//	                                     least -light-min-usd of volume, for the latest 24 completed hours (no RPC)
 //
 // Flags: -out DIR (default <repo>/public/data), -keep-latest (do not repoint latest.json), -max-mints N (first N
 // mints per cohort, for bounded runs), -replay FILE (serve HTTP from a recording, freeze the clock, no sleeps).
@@ -31,6 +33,8 @@ func main() {
 	maxMints := flag.Int("max-mints", 0, "keep only the first N mints of each cohort (0 = all)")
 	replay := flag.String("replay", "", "serve all HTTP from this recording (parity runs; no network)")
 	workers := flag.Int("workers", 5, "concurrent CoinGecko requests")
+	light := flag.Bool("light", false, "light refresh of the given full snapshot (candles only)")
+	lightMin := flag.Float64("light-min-usd", 100, "light refresh: re-read pools with at least this 24h volume in the base")
 	flag.Parse()
 
 	root := repoRoot()
@@ -44,8 +48,8 @@ func main() {
 	}
 	if flag.NArg() > 0 {
 		cfg.Prior = flag.Arg(0)
-	} else if *deepen {
-		fail(fmt.Errorf("--deepen needs a snapshot path"))
+	} else if *deepen || *light {
+		fail(fmt.Errorf("--deepen and -light need a snapshot path"))
 	}
 	if *replay != "" {
 		rec, err := collector.LoadRecording(*replay)
@@ -60,6 +64,12 @@ func main() {
 			cfg.APIKey = "replay-key-not-used"
 		}
 		cfg.RPCURL = "https://api.mainnet-beta.solana.com" // the recordings were made against the public endpoint
+	}
+	if *light {
+		if _, err := collector.Light(cfg, cfg.Prior, collector.LightOptions{MinUSD: *lightMin}); err != nil {
+			fail(err)
+		}
+		return
 	}
 	if _, err := collector.Run(cfg); err != nil {
 		fail(err)

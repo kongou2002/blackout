@@ -74,10 +74,14 @@ type Config struct {
 
 // Result describes the written snapshot.
 type Result struct {
-	ID      string
-	Path    string
-	JSON    []byte // file contents
-	Summary string
+	ID        string
+	Path      string
+	JSON      []byte // file contents
+	Summary   string
+	CoinGecko int // CoinGecko calls made by this run
+	RPC       int // Solana RPC calls made by this run
+	Failed    int // pools whose candles could not be read in this run
+	Requested int // pools whose candles were requested in this run
 }
 
 type account struct {
@@ -255,8 +259,24 @@ func nullish(v any, fallback any) any { // v ?? fallback
 
 // Run executes one collector run and writes the snapshot.
 func Run(cfg Config) (*Result, error) {
+	r, err := newRunner(cfg)
+	if err != nil {
+		return nil, err
+	}
+	now := r.cfg.Now().UTC().Truncate(time.Millisecond)
+	r.setWindow(now)
+	return r.run(now)
+}
+
+func newRunner(cfg Config) (*runner, error) {
 	if cfg.APIKey == "" {
 		return nil, errors.New("Set COINGECKO_PRO_API_KEY in .env")
+	}
+	if cfg.Now == nil {
+		cfg.Now = time.Now
+	}
+	if cfg.Workers <= 0 {
+		cfg.Workers = 5
 	}
 	r := &runner{cfg: cfg, client: cfg.Client, api: cfg.APIBase, rpcURL: cfg.RPCURL, sleep: cfg.Sleep, log: cfg.Log,
 		tokens: newOrderedMap(), pools: newOrderedMap(), labels: map[string]any{}, programs: newOrderedMap()}
@@ -275,19 +295,14 @@ func Run(cfg Config) (*Result, error) {
 	if r.log == nil {
 		r.log = io.Discard
 	}
-	if cfg.Now == nil {
-		cfg.Now = time.Now
-	}
-	if r.cfg.Workers <= 0 {
-		r.cfg.Workers = 5
-	}
-	r.cfg.Now = cfg.Now
-	now := cfg.Now().UTC().Truncate(time.Millisecond)
+	return r, nil
+}
+
+// setWindow picks 24 completed UTC hours; the newest hour must have closed at least 10 minutes before capture.
+func (r *runner) setWindow(now time.Time) {
 	nowSec := float64(now.UnixMilli()) / 1000
-	// 24 completed UTC hours; the newest hour must have closed at least 10 minutes before capture.
 	r.end = math.Floor((nowSec-600)/hour) * hour
 	r.start = r.end - 24*hour
-	return r.run(now)
 }
 
 func (r *runner) cg(path string) (any, error) {
@@ -806,30 +821,9 @@ func (r *runner) run(now time.Time) (*Result, error) {
 		programs = append(programs, out)
 	}
 	snapshot.Set("programs", programs)
-	body := jsjson.Stringify(snapshot)
-	sum := sha256.Sum256(body)
-	id := strings.Replace(isoString(time.UnixMilli(int64(r.end * 1000)).UTC())[:13], "T", "-", 1) + "h-" + hex.EncodeToString(sum[:])[:8]
-	file := jsjson.NewObject()
-	file.Set("id", id)
-	for _, k := range snapshot.Keys() {
-		file.Set(k, snapshot.Get(k))
-	}
-	out := append(jsjson.Stringify(file), '\n')
-	if err := os.MkdirAll(cfg.OutDir, 0o755); err != nil {
+	id, path, out, err := writeSnapshot(cfg, snapshot, r.end)
+	if err != nil {
 		return nil, err
-	}
-	path := filepath.Join(cfg.OutDir, id+".json")
-	if err := os.WriteFile(path, out, 0o644); err != nil {
-		return nil, err
-	}
-	if !cfg.KeepLatest {
-		tmp := filepath.Join(cfg.OutDir, ".latest.tmp")
-		if err := os.WriteFile(tmp, append(jsjson.Stringify(jsjson.Obj("id", id)), '\n'), 0o644); err != nil {
-			return nil, err
-		}
-		if err := os.Rename(tmp, filepath.Join(cfg.OutDir, "latest.json")); err != nil {
-			return nil, err
-		}
 	}
 	bad, still := 0, 0
 	for _, p := range r.pools.values() {
@@ -846,7 +840,49 @@ func (r *runner) run(now time.Time) (*Result, error) {
 		id, len(r.tokens.keys), len(r.pools.keys), len(r.programs.keys), bad, still,
 		jsjson.NumberString(jsjson.ToNumber(calls.Get("coingecko"))), jsjson.NumberString(jsjson.ToNumber(calls.Get("rpc"))))
 	r.logf("%s", summary)
-	return &Result{ID: id, Path: path, JSON: out, Summary: summary}, nil
+	return &Result{ID: id, Path: path, JSON: out, Summary: summary, CoinGecko: int(r.cgCalls.Load()), RPC: int(r.rpcCalls.Load()),
+		Failed: failedCandles(candles), Requested: len(targets)}, nil
+}
+
+func failedCandles(c []candleResult) int {
+	n := 0
+	for _, x := range c {
+		if x.err != nil {
+			n++
+		}
+	}
+	return n
+}
+
+// writeSnapshot names the snapshot <window end>h-<sha256 of its JSON without the id>, writes it to cfg.OutDir and,
+// unless cfg.KeepLatest, repoints latest.json (via a rename, so readers never see a partial file).
+func writeSnapshot(cfg Config, snapshot *jsjson.Object, end float64) (string, string, []byte, error) {
+	body := jsjson.Stringify(snapshot)
+	sum := sha256.Sum256(body)
+	id := strings.Replace(isoString(time.UnixMilli(int64(end * 1000)).UTC())[:13], "T", "-", 1) + "h-" + hex.EncodeToString(sum[:])[:8]
+	file := jsjson.NewObject()
+	file.Set("id", id)
+	for _, k := range snapshot.Keys() {
+		file.Set(k, snapshot.Get(k))
+	}
+	out := append(jsjson.Stringify(file), '\n')
+	if err := os.MkdirAll(cfg.OutDir, 0o755); err != nil {
+		return "", "", nil, err
+	}
+	path := filepath.Join(cfg.OutDir, id+".json")
+	if err := os.WriteFile(path, out, 0o644); err != nil {
+		return "", "", nil, err
+	}
+	if !cfg.KeepLatest {
+		tmp := filepath.Join(cfg.OutDir, ".latest.tmp")
+		if err := os.WriteFile(tmp, append(jsjson.Stringify(jsjson.Obj("id", id)), '\n'), 0o644); err != nil {
+			return "", "", nil, err
+		}
+		if err := os.Rename(tmp, filepath.Join(cfg.OutDir, "latest.json")); err != nil {
+			return "", "", nil, err
+		}
+	}
+	return id, path, out, nil
 }
 
 func isoString(t time.Time) string { return t.UTC().Format("2006-01-02T15:04:05.000Z") }

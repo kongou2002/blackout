@@ -1,0 +1,44 @@
+# systemd unit for blackoutd, the live Blackout data service, on the VPS behind Caddy (api.channguyen.io.vn/blackout).
+# Install (see deploy/README.md): binary to /opt/blackout/bin/blackoutd, the frozen snapshot to
+# /opt/blackout/frozen/2026-12-12-19h-071cc0aa.json, this file to /etc/systemd/system/blackoutd.service and the
+# environment file to /etc/blackout/blackout.env (mode 600: it holds the CoinGecko key), then
+#   systemctl daemon-reload && systemctl enable --now blackoutd
+# Read-only on Solana mainnet; no wallet, no keys, no transactions.
+[Unit]
+Description=Blackout live data service (CoinGecko + read-only Solana mainnet)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=blackout
+Group=blackout
+WorkingDirectory=/opt/blackout
+EnvironmentFile=/etc/blackout/blackout.env
+Environment=BLACKOUT_ADDR=127.0.0.1:4180
+Environment=BLACKOUT_DATA_DIR=/var/lib/blackout
+Environment=BLACKOUT_FROZEN_FILE=/opt/blackout/frozen/2026-12-12-19h-071cc0aa.json
+ExecStart=/opt/blackout/bin/blackoutd
+Restart=on-failure
+RestartSec=5
+StateDirectory=blackout
+StateDirectoryMode=0755
+UMask=0022
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/blackout
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
