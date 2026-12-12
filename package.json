@@ -3,16 +3,22 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
     "preview": "vite preview",
-    "refresh": "node --env-file=.env scripts/refresh.mjs",
-    "test": "node scripts/smoke.mjs"
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test:web": "npm run typecheck && esbuild test/model.test.ts --bundle --platform=node --format=esm --log-level=warning --outfile=node_modules/.cache/blackout-tests/model.test.mjs && node --test node_modules/.cache/blackout-tests/",
+    "test:go": "go -C backend vet ./... && go -C backend test ./...",
+    "test": "npm run test:web && npm run test:go && go -C backend run ./cmd/smoke -root ..",
+    "refresh": "go -C backend build -o bin/refresh ./cmd/refresh && backend/bin/refresh",
+    "screenshots": "esbuild scripts/screenshots.ts --bundle --platform=node --format=esm --packages=external --log-level=warning --outfile=node_modules/.cache/blackout-tools/screenshots.mjs && node node_modules/.cache/blackout-tools/screenshots.mjs"
   },
   "type": "module",
   "private": true,
   "devDependencies": {
-    "@solana/web3.js": "^1.99.0",
+    "@types/node": "^20.19.43",
+    "esbuild": "^0.25.0",
     "playwright-core": "^1.49.1",
+    "typescript": "~5.9",
     "vite": "^6.4.6"
   }
 }
