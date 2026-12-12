@@ -2,7 +2,7 @@
 
 Serve the build first: `npm run build && npm run preview -- --port 4391 --host 127.0.0.1`. Viewport 1440×900.
 All numbers come from the frozen snapshot `2026-12-12-19h-071cc0aa` (floor $1,000 unless stated). Selectors are
-stable ids/attributes in `index.html` / `main.js`.
+stable ids/attributes in `index.html` / `src/main.ts`.
 
 | # | Time | On-screen action | Caption (≤ 12 words) |
 |---|---|---|---|

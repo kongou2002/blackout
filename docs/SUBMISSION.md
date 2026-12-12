@@ -20,12 +20,16 @@ From snapshot `2026-12-12-19h-071cc0aa` (24 completed hours to 2026-12-12 19:00 
 
 All bounded-sample counterfactuals: "loses every observed active venue", never "cannot be traded".
 
+**Stack:** static Vite + TypeScript (strict) site; Go collector and smoke test in `backend/`. The port from JavaScript
+is verified byte for byte: the Go collector reproduces the JS collector's output exactly on recorded CoinGecko and
+Solana responses, and the TS and Go models reproduce every headline number of the frozen snapshot.
+
 ## CoinGecko's role
 
 CoinGecko is the whole market side of the story: cohort selection (onchain Megafilter, trending pools, coin categories
 with `include_platform` mapping), venue discovery (token top pools with DEX labels), and the activity rule (hourly pool
-OHLCV over 24 completed hours). 3,520 Pro API calls built the frozen dataset. The key stays server-side in
-`npm run refresh`; the static site only reads the frozen JSON. "Data by CoinGecko API" appears wherever data is shown.
+OHLCV over 24 completed hours). 3,520 Pro API calls built the frozen dataset. The key stays server-side in the Go
+collector (`npm run refresh`); the static site only reads the frozen JSON. "Data by CoinGecko API" appears wherever data is shown.
 
 ## Solana use
 

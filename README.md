@@ -36,17 +36,29 @@ These are bounded-sample counterfactuals. "Loses every observed active venue" me
 floor outside the switched-off programs. It is **not** a claim that a token cannot be bought or sold, and it is not a
 forecast of an outage. Mints marked † in the matrix have incomplete discovery (still a full third page) or excluded pools.
 
+## Stack
+
+- **Site:** static Vite + TypeScript (`strict`), no framework: `index.html`, `style.css`, `src/main.ts` (story, URL state,
+  share card), `src/model.ts` (the pure analysis), `src/types.ts` (dataset types, mirroring the Go structs).
+- **Backend:** one Go module in `backend/` (Go 1.27, stdlib + `gagliardetto/solana-go` for the PDA check and
+  `golang.org/x/text/collate` for JS-compatible name ordering): `cmd/refresh` (the collector, server-side only) and
+  `cmd/smoke` (dataset checks). There is no server: the collector writes a JSON snapshot and the site is static.
+
 ## Run it
 
-Requirements: Node 20+.
+Requirements: Node 20+ and Go 1.27+.
 
 ```bash
 npm install
 npm run dev        # http://localhost:5173 – uses the frozen dataset in public/data/
-npm run build      # static site in dist/ (Vite base './', deploy dist/ to GitHub Pages as is)
+npm run build      # tsc --noEmit + static site in dist/ (Vite base './', deploy dist/ to GitHub Pages as is)
 npm run preview    # serve dist/ locally
-npm test           # smoke test over the frozen dataset (add -- --live for on-chain re-verification)
+npm test           # TS typecheck + model golden, Go vet + tests (incl. JS/Go parity), dataset smoke test
+npm test -- --live # same, plus read-only on-chain owner re-verification (getAccountInfo)
 ```
+
+`make test`, `make build`, `make build-linux` (static `linux/amd64` binaries in `backend/bin/`), `make parity` and
+`make smoke-live` do the same through the Makefile.
 
 The site is fully static. It never calls CoinGecko and never sees an API key; it loads `public/data/latest.json` and
 the snapshot it points to. URL state: `?snapshot=<id>&cohort=fresh|trending|listed&floor=100|1000|10000&off=<program ids, comma separated>|none`.
@@ -58,14 +70,40 @@ cp .env.example .env          # add COINGECKO_PRO_API_KEY (server-side only)
 npm run refresh               # select fresh cohorts and collect everything (about 20–30 min, ~3.5k API calls)
 npm run refresh -- public/data/<id>.json            # same cohorts (same mints), new window
 npm run refresh -- --deepen public/data/<id>.json   # read pages 2–3 for mints whose first page was full
+npm run refresh -- -keep-latest                     # write a new snapshot but leave latest.json alone
 ```
 
-Each run writes `public/data/<window-end>-<sha256>.json` and repoints `latest.json`. The key is read from `.env`
-(gitignored) and is never written to the dataset; `npm test` scans `public/` and `dist/` for it.
+`npm run refresh` builds and runs `backend/bin/refresh` (flags go before the snapshot path; `-h` lists them, including
+`-max-mints N` for a bounded run and `-replay <recording>` for an offline run). Each run writes
+`public/data/<window-end>-<sha256>.json` and repoints `latest.json` unless `-keep-latest` is given. The key is read
+from the environment or `.env` (gitignored) and is never written to the dataset; `npm test` scans `public/` and `dist/`
+for it. Solana reads go to `SOLANA_RPC_URL` (default `https://api.mainnet-beta.solana.com`; the genesis hash is
+checked). During the port the public endpoint answered the Go client with 403 "Your IP or provider is blocked", so a
+live run may need `SOLANA_RPC_URL` set to another mainnet-beta RPC.
+
+### Verify (JS → Go/TS port)
+
+The collector, the smoke test and the model were ported from JavaScript under a parity rule:
+
+- **Collector parity.** The JS collector's CoinGecko and Solana RPC responses were recorded on live data for bounded runs
+  (10 mints per cohort) and replayed through both implementations. `backend/testdata/parity/` holds four scenarios:
+  `select` (fresh cohorts: Megafilter, trending pools, Solana Meme category + `/coins/list?include_platform=true`),
+  `reuse` (cohorts of the frozen snapshot), `deepen` (pages 2–3) and `negative` (injected 404s, a duplicated and a
+  negative candle, a non-JSON body, a missing pool account). `go test` requires the Go output to be **byte-identical**
+  to the JS output (so also identical after canonical key ordering, with the same sha256-based id), the same
+  `latest.json`, and exactly the same set of requests (URLs and RPC bodies). The capture harness (`parity/*.mjs`, run
+  against `scripts/refresh.mjs`) is in commit `d611e64`; it was removed with the JS collector.
+- **Model parity.** `backend/testdata/headlines.json` holds every number the JS model produced over the frozen snapshot
+  (all cohorts and floors: baseline, depth, lead program, single and best-pair switches, per-program and per-mint
+  results). Both `src/model.ts` (`test/model.test.ts`) and `backend/internal/model` must reproduce it, plus the headline
+  figures above. The Go smoke test must print exactly the JS smoke test's lines.
+- **UI parity.** The TS build was compared with the JS build in headless Chrome over 19 steps (default load, switches,
+  cohorts, floors, filters, pair links, evidence and share dialogs, explicit and missing snapshots): identical DOM,
+  identical share-card PNG and an identical full-page screenshot.
 
 ## How the CoinGecko API is used
 
-All market data comes from the CoinGecko Pro API (`scripts/refresh.mjs`):
+All market data comes from the CoinGecko Pro API (`backend/internal/collector`, run by `npm run refresh`):
 
 | Step | Endpoint |
 |---|---|
@@ -107,14 +145,16 @@ publishes the counterfactual with its denominator, its activity floor and its di
 | ![Mint evidence with Solana Explorer links](docs/shot-3-evidence.png) | ![Share card](docs/share-card.png) |
 
 Capture again with `npm run build && npm run preview -- --port 4391 --host 127.0.0.1` and
-`node scripts/screenshots.mjs http://127.0.0.1:4391/` (uses the local Google Chrome).
+`npm run screenshots -- http://127.0.0.1:4391/` (uses the local Google Chrome).
 
 ## Files
 
-- `index.html`, `main.js`, `style.css` – the story (no framework)
-- `model.js` – the pure analysis (activity rule, switch, depth), shared by the site and the smoke test
-- `scripts/refresh.mjs` – the collector (CoinGecko + Solana RPC), server-side only
-- `scripts/smoke.mjs` – dataset checks; output in `docs/smoke-output.txt`
+- `index.html`, `style.css`, `src/main.ts` – the story (no framework)
+- `src/model.ts` – the pure analysis (activity rule, switch, depth); `src/types.ts` – the dataset types
+- `backend/cmd/refresh` – the collector (CoinGecko + Solana RPC), server-side only
+- `backend/cmd/smoke` – dataset checks (`docs/smoke-output.txt` is a `--live` run, captured before the port)
+- `backend/internal/` – `collector`, `model` (Go port of the analysis), `jsjson` (JSON with JavaScript semantics)
+- `backend/testdata/` – parity recordings and golden outputs; `test/` – TS model tests
 - `public/data/` – the frozen dataset
 - `docs/` – screenshots, `demo.md` (video script), `SUBMISSION.md`
 
